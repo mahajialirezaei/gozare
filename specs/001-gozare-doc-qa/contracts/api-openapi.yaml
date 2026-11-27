@@ -1,0 +1,248 @@
+openapi: 3.0.3
+info:
+  title: Gozare (گزاره) Document Q&A API
+  version: 1.0.0
+  description: >
+    Bilingual (Persian/English) Django REST Framework API for document CRUD,
+    DOCX upload and chunk ingestion, hybrid LangChain RAG Q&A with citations,
+    Q&A history, health checks, and externalized language/theme catalogs.
+servers:
+  - url: http://localhost:8000
+    description: Local / Docker Compose server
+
+paths:
+  /api/health/:
+    get:
+      summary: System & dependency health check
+      responses:
+        "200":
+          description: Service healthy (DB & active registries verified)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "503":
+          description: Database or required dependency unavailable
+
+  /api/languages/:
+    get:
+      summary: List configured UI/API languages (from config/languages.json)
+      responses:
+        "200":
+          description: Available language options and active default
+
+  /api/themes/:
+    get:
+      summary: List configured Admin themes (from themes/*.json)
+      responses:
+        "200":
+          description: Available Day/Night themes with palette & font tokens
+
+  /api/documents/:
+    get:
+      summary: List documents (paginated, filterable by ingestion_status and language)
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1 }
+        - in: query
+          name: ingestion_status
+          schema: { type: string, enum: [pending, processing, ready, failed] }
+        - in: query
+          name: language
+          schema: { type: string, enum: [fa, en, auto] }
+        - in: query
+          name: search
+          schema: { type: string }
+      responses:
+        "200":
+          description: Paginated document list
+    post:
+      summary: Create document from raw text or multipart .docx upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DocumentWrite"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/DocumentMultipartWrite"
+      responses:
+        "201":
+          description: Document created and ingested into chunks
+        "400":
+          description: Validation or DOCX parsing error (localized error envelope)
+
+  /api/documents/{id}/:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      summary: Retrieve document details, full_text, and chunk summary
+      responses:
+        "200": { description: Document detail }
+        "404": { description: Document not found }
+    put:
+      summary: Replace document fields and re-index chunks
+      responses:
+        "200": { description: Updated document }
+        "400": { description: Validation error }
+    patch:
+      summary: Partially update document and re-index when text changes
+      responses:
+        "200": { description: Updated document }
+    delete:
+      summary: Delete document and cascade-delete chunks
+      responses:
+        "204": { description: Deleted }
+
+  /api/documents/{id}/upload/:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      summary: Upload or replace the .docx file for an existing document and re-index
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200": { description: DOCX parsed, full_text updated, chunks rebuilt }
+        "400": { description: Invalid or unreadable DOCX file }
+
+  /api/ask/:
+    post:
+      summary: Ask a grounded question over indexed documents
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AskRequest"
+      responses:
+        "201":
+          description: Question registered, answer and citations persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskResponse"
+        "400":
+          description: Invalid question or filter payload
+        "503":
+          description: Upstream LLM provider unavailable (error logged in QueryLog)
+
+  /api/questions/:
+    get:
+      summary: List registered questions (paginated)
+      responses:
+        "200": { description: Paginated question list }
+
+  /api/history/:
+    get:
+      summary: List Q&A history with nested answers, citations, and query logs (paginated)
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [success, not_found, error] }
+        - in: query
+          name: found_in_documents
+          schema: { type: boolean }
+      responses:
+        "200": { description: Paginated Q&A history }
+
+components:
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string, description: "Localized via Accept-Language / active locale" }
+            details: { type: object, additionalProperties: true }
+
+    HealthStatus:
+      type: object
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        database: { type: string, enum: [ok, error] }
+        active_services:
+          type: object
+          properties:
+            llm_provider: { type: string }
+            retriever: { type: string }
+            parsers: { type: array, items: { type: string } }
+
+    DocumentWrite:
+      type: object
+      required: [title, full_text]
+      properties:
+        title: { type: string, maxLength: 255 }
+        full_text: { type: string }
+        language: { type: string, enum: [fa, en, auto] }
+        metadata: { type: object, additionalProperties: true }
+
+    DocumentMultipartWrite:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, maxLength: 255 }
+        source_file: { type: string, format: binary }
+        full_text: { type: string }
+        language: { type: string, enum: [fa, en, auto] }
+        metadata: { type: string, description: "JSON-encoded object" }
+
+    AskRequest:
+      type: object
+      required: [question]
+      properties:
+        question: { type: string }
+        language: { type: string, enum: [fa, en, auto] }
+        top_k: { type: integer, minimum: 1, maximum: 20 }
+        filters:
+          type: object
+          properties:
+            document_ids: { type: array, items: { type: string, format: uuid } }
+            language: { type: string, enum: [fa, en] }
+            metadata: { type: object, additionalProperties: true }
+
+    Citation:
+      type: object
+      properties:
+        document_id: { type: string, format: uuid }
+        document_title: { type: string }
+        chunk_id: { type: string, format: uuid }
+        chunk_index: { type: integer }
+        excerpt: { type: string }
+        score: { type: number, format: float }
+
+    AskResponse:
+      type: object
+      properties:
+        question_id: { type: string, format: uuid }
+        answer_id: { type: string, format: uuid }
+        question: { type: string }
+        answer: { type: string }
+        found_in_documents: { type: boolean }
+        citations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Citation"
+        model_name: { type: string }
+        retriever_name: { type: string }
+        latency_ms: { type: integer }

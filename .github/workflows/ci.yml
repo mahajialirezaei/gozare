@@ -1,0 +1,153 @@
+name: Gozare CI/CD
+
+on:
+  push:
+    branches: ["main", "master", "001-*"]
+  pull_request:
+    branches: ["main", "master"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-validate:
+    name: Lint, Config & Asset Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ruff
+        run: python -m pip install --upgrade pip ruff
+
+      - name: Run Ruff lint
+        run: ruff check .
+
+      - name: Run Ruff format check
+        run: ruff format --check .
+
+      - name: Validate JSON configs, SVG assets & secrets hygiene
+        run: |
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          required_configs = {
+              "config/rag.json": {"chunking", "retrieval", "upload", "question", "llm", "api"},
+              "config/prompts.json": {"system_prompt", "human_prompt", "context_block_template", "not_found_messages", "language_names"},
+              "config/languages.json": {"default", "languages"},
+          }
+          for path_str, expected_keys in required_configs.items():
+              p = Path(path_str)
+              assert p.is_file(), f"Missing config file: {path_str}"
+              data = json.loads(p.read_text(encoding="utf-8"))
+              missing = expected_keys - set(data.keys())
+              assert not missing, f"{path_str} missing keys: {missing}"
+
+          for theme_file in sorted(Path("themes").glob("*.json")) if Path("themes").exists() else []:
+              theme_data = json.loads(theme_file.read_text(encoding="utf-8"))
+              assert "colors" in theme_data and "fonts" in theme_data, f"Invalid theme schema: {theme_file}"
+
+          for svg_file in sorted(Path("assets").glob("*.svg")) if Path("assets").exists() else []:
+              ET.parse(svg_file)
+
+          print("All JSON configs and SVG assets validated cleanly.")
+          PY
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "ERROR: .env must never be committed to git!"
+            exit 1
+          fi
+
+  django-tdd-postgres:
+    name: Django Checks & Pytest TDD (PostgreSQL 16)
+    needs: lint-and-validate
+    if: hashFiles('manage.py') != ''
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: gozare_test
+          POSTGRES_USER: gozare
+          POSTGRES_PASSWORD: gozare_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U gozare -d gozare_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      SECRET_KEY: ci-test-secret-key-not-for-production
+      DEBUG: "False"
+      ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      DATABASE_URL: postgres://gozare:gozare_test_password@localhost:5432/gozare_test
+      OPENROUTER_API_KEY: ""
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install system gettext & Python dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile i18n message catalogs
+        run: python manage.py compilemessages
+
+      - name: Run Django system checks & migration consistency check
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+
+      - name: Validate OpenAPI schema
+        run: python manage.py spectacular --validate --file /tmp/gozare-openapi.yaml
+
+      - name: Run pytest TDD suite with coverage
+        run: pytest --cov --cov-report=xml --cov-report=term-missing
+
+  docker-smoke:
+    name: Docker Compose Build & Health Smoke Test
+    needs: django-tdd-postgres
+    if: hashFiles('Dockerfile') != '' && hashFiles('docker-compose.yml') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare .env from .env.example
+        run: cp .env.example .env
+
+      - name: Build and boot Docker Compose stack
+        run: docker compose up -d --build
+
+      - name: Wait for /api/health/ HTTP 200
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/api/health/ >/dev/null; then
+              echo "Health endpoint succeeded on attempt $i"
+              curl -fsS http://localhost:8000/api/health/
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Tear down Docker Compose stack
+        if: always()
+        run: docker compose down -v

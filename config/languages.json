@@ -1,0 +1,17 @@
+{
+  "default": "fa",
+  "languages": [
+    {
+      "code": "fa",
+      "name": "Persian",
+      "native_name": "فارسی",
+      "direction": "rtl"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "native_name": "English",
+      "direction": "ltr"
+    }
+  ]
+}

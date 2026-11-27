@@ -1,0 +1,57 @@
+# Agentic tooling & local AI workspace state
+.agents/
+.claude/
+.gemini/
+.codex/
+.cursor/
+.windsurf/
+.opencode/
+.antigravity/
+.aider*
+.specify/feature.json
+.specify/extensions/*/local-config.yml
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Testing, coverage & linters
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Django runtime artifacts
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/media/
+*.mo
+*.log
+local_settings.py
+
+# Editors & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

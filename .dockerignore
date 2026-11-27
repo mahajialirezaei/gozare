@@ -1,0 +1,36 @@
+# Version control & local secrets
+.git/
+.gitignore
+.env
+.env.*
+
+# Agentic & Spec Kit metadata
+.agents/
+.claude/
+.gemini/
+.codex/
+.cursor/
+.windsurf/
+.opencode/
+.antigravity/
+.specify/
+specs/
+
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local runtime & OS artifacts
+db.sqlite3
+media/
+staticfiles/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 300"
+     width="1200"
+     height="300"
+     role="img"
+     aria-label="Gozare (گزاره) — Grounded bilingual document Q&amp;A powered by Django and LangChain.">
+  <title>Gozare (گزاره) — Bilingual Document Q&amp;A System</title>
+  <defs>
+    <linearGradient id="bg-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#131c36" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#00d9c0" />
+    </linearGradient>
+    <pattern id="subtle-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f1f5f9" stroke-opacity="0.03" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="300" fill="url(#bg-glow)" />
+  <rect width="1200" height="300" fill="url(#subtle-grid)" />
+
+  <!-- Subtle Geometric Archive Emblem (Top Right Safe Zone) -->
+  <g transform="translate(1056, 42)" opacity="0.24" fill="none" stroke="#6366f1" stroke-width="2">
+    <rect x="0" y="0" width="84" height="92" rx="10" />
+    <rect x="12" y="12" width="60" height="68" rx="6" stroke="#00d9c0" stroke-opacity="0.75" />
+    <line x1="24" y1="32" x2="60" y2="32" stroke="#f1f5f9" stroke-width="2" />
+    <line x1="24" y1="46" x2="54" y2="46" stroke="#f1f5f9" stroke-width="2" />
+    <line x1="24" y1="60" x2="46" y2="60" stroke="#f1f5f9" stroke-width="2" />
+  </g>
+
+  <!-- Watermark -->
+  <text x="1144"
+        y="256"
+        text-anchor="end"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="100"
+        font-weight="800"
+        letter-spacing="6"
+        fill="#f1f5f9"
+        fill-opacity="0.08">EDITION</text>
+
+  <!-- 4px Accent Bar -->
+  <rect x="64" y="64" width="4" height="172" rx="2" fill="url(#accent-grad)" />
+
+  <!-- Eyebrow / Series Label -->
+  <text x="92"
+        y="92"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="13"
+        font-weight="700"
+        letter-spacing="3.5"
+        fill="#6366f1">GOZARE · BILINGUAL DOCUMENT Q&amp;A</text>
+
+  <!-- Primary Title -->
+  <text x="92"
+        y="162"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif"
+        font-size="56"
+        font-weight="700"
+        fill="#f1f5f9">Gozare — گزاره</text>
+
+  <!-- Subtitle -->
+  <text x="92"
+        y="208"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="18"
+        font-weight="600"
+        fill="#94a3b8">Grounded bilingual document Q&amp;A powered by Django and LangChain.</text>
+
+  <!-- Subtle Stack Metadata -->
+  <text x="92"
+        y="236"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        font-size="12"
+        font-weight="600"
+        letter-spacing="1.2"
+        fill="#64748b">DJANGO ADMIN · DRF · LANGCHAIN · POSTGRESQL · OPENROUTER · FA/EN</text>
+</svg>

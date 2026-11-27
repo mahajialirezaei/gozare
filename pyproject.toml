@@ -1,0 +1,52 @@
+[project]
+name = "gozare"
+version = "0.1.0"
+description = "Gozare (گزاره) — Bilingual Django & LangChain document Q&A system"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "gozare.settings"
+python_files = ["test_*.py", "*_test.py"]
+testpaths = ["tests"]
+addopts = "--strict-markers --tb=short"
+markers = [
+    "unit: fast isolated unit tests",
+    "contract: API schema and pluggable service contract tests",
+    "integration: database, Django Admin, and end-to-end RAG integration tests",
+]
+
+[tool.coverage.run]
+source = ["core", "documents", "qa", "gozare"]
+omit = [
+    "*/migrations/*",
+    "*/tests/*",
+    "manage.py",
+    "gozare/wsgi.py",
+    "gozare/asgi.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 85
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "*/migrations/*",
+    ".specify",
+    "specs",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "DJ"]
+ignore = ["DJ001"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
