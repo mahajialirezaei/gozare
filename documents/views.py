@@ -108,15 +108,26 @@ class DocumentViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(instance, data=request.data, partial=partial)
         serializer.is_valid(raise_exception=True)
 
-        old_full_text = instance.full_text
+        old_state = (
+            instance.title,
+            instance.full_text,
+            instance.language,
+            dict(instance.metadata or {}),
+        )
         has_new_file = "source_file" in serializer.validated_data and bool(
             serializer.validated_data.get("source_file")
         )
         document = serializer.save()
+        new_state = (
+            document.title,
+            document.full_text,
+            document.language,
+            dict(document.metadata or {}),
+        )
 
         if has_new_file:
             DocumentIngestionService().ingest(document, parse_file=True)
-        elif "full_text" in serializer.validated_data and document.full_text != old_full_text:
+        elif new_state != old_state:
             DocumentIngestionService().ingest(document, parse_file=False)
 
         if document.ingestion_status == Document.IngestionStatus.FAILED:

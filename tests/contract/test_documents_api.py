@@ -63,6 +63,31 @@ def test_documents_crud_json_lifecycle_and_pagination(api_client: APIClient) -> 
     assert patch_resp.json()["checksum"] != created["checksum"]
     assert DocumentChunk.objects.get(document_id=doc_id).content.startswith("Updated architecture")
 
+    # PATCH updating title/metadata refreshes chunk metadata atomically
+    meta_patch_resp = api_client.patch(
+        f"/api/documents/{doc_id}/",
+        data={"title": "Renamed Architecture", "metadata": {"category": "infra"}},
+        format="json",
+    )
+    assert meta_patch_resp.status_code == 200
+    chunk_meta = DocumentChunk.objects.get(document_id=doc_id).metadata
+    assert chunk_meta["source_title"] == "Renamed Architecture"
+    assert chunk_meta["category"] == "infra"
+
+    # PATCH with blank full_text is rejected cleanly
+    blank_patch_resp = api_client.patch(
+        f"/api/documents/{doc_id}/",
+        data={"full_text": "   "},
+        format="json",
+    )
+    assert blank_patch_resp.status_code == 400
+    assert blank_patch_resp.json()["error"]["code"] == "validation_error"
+
+    # ?page_size=1 pagination works via GozarePageNumberPagination
+    paged_resp = api_client.get("/api/documents/?page_size=1")
+    assert paged_resp.status_code == 200
+    assert len(paged_resp.json()["results"]) == 1
+
     # PUT replaces document cleanly
     put_resp = api_client.put(
         f"/api/documents/{doc_id}/",

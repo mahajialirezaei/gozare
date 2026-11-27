@@ -144,6 +144,8 @@ class DocumentWriteSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     _("Provide either non-empty full_text or a valid source_file.")
                 )
+        elif "full_text" in attrs and not (full_text and full_text.strip()) and not source_file:
+            raise serializers.ValidationError(_("full_text cannot be blank."))
 
         if source_file is not None:
             suffix = Path(source_file.name).suffix.lower()

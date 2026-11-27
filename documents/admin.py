@@ -107,15 +107,19 @@ class DocumentAdmin(admin.ModelAdmin):
         form: Any,
         change: bool,
     ) -> None:
-        if obj.source_file and obj.source_file.name.lower().endswith(".docx"):
-            obj.source_type = Document.SourceType.DOCX
+        if obj.source_file and obj.source_file.name:
+            lower_name = obj.source_file.name.lower()
+            if lower_name.endswith(".docx"):
+                obj.source_type = Document.SourceType.DOCX
+            elif lower_name.endswith(".txt"):
+                obj.source_type = Document.SourceType.TEXT
         super().save_model(request, obj, form, change)
 
         parse_file: bool | None = None
         changed_fields = set(getattr(form, "changed_data", []))
         if "source_file" in changed_fields and obj.source_file:
             parse_file = True
-        elif change and "full_text" in changed_fields:
+        elif change and obj.full_text.strip():
             parse_file = False
 
         ingested = DocumentIngestionService().ingest(obj, parse_file=parse_file)
