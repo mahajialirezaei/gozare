@@ -5,6 +5,7 @@
      role="img"
      aria-label="Gozare (گزاره) Extensibility, Bilingual Theming, and TDD CI/CD Overview">
   <title>04 / Extensibility &amp; Delivery — Gozare (گزاره)</title>
+  <desc>Target audience: contributors extending Gozare. Technical message: Pluggable ServiceRegistry contracts (Parser, Retriever, LLM), externalized JSON theming/i18n, and TDD CI/CD verification gates. Viewing context: README extensibility section (1200x490).</desc>
   <defs>
     <linearGradient id="top-bar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#6C5CE7" />

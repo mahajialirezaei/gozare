@@ -154,7 +154,7 @@ gozare/                            # Repository root
 ├── static/
 │   └── admin/
 │       └── css/
-│           └── gozare_theme.css   # Theme token stylesheet + Vazirmatn/Inter/JetBrains Mono + RTL polish
+│           └── gozare_theme.css   # Self-hosted Pelak/JetBrains Mono/Material Symbols + 4/8px spacing + RTL/LTR + 375px/1280px responsive rules
 ├── tests/
 │   ├── conftest.py
 │   ├── unit/
@@ -162,6 +162,7 @@ gozare/                            # Repository root
 │   └── integration/
 ├── .gitignore
 ├── .env.example
+├── DESIGN.md                      # UI design contract (palette, type scale, 4/8px spacing, radius, motion, 375px/1280px gate, visual intent)
 ├── Dockerfile
 ├── docker-compose.yml
 ├── entrypoint.sh

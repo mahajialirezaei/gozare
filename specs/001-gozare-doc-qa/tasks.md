@@ -59,22 +59,22 @@
 
 > **NOTE**: Write these tests FIRST and confirm they FAIL before writing models/parsers/services/views.
 
-- [ ] T017 [P] [US1] Write failing unit tests for `BaseDocumentParser`, `DocxDocumentParser` (paragraphs, tables, Persian/English text, invalid file error), and `PlainTextDocumentParser` in `tests/unit/test_docx_parser.py`
-- [ ] T018 [P] [US1] Write failing unit tests for LangChain chunking offsets, `chunk_size`/`chunk_overlap` from `config/rag.json`, and `DocumentIngestionService` atomic transitions (`pending -> processing -> ready | failed`) in `tests/unit/test_chunking_and_ingestion.py`
-- [ ] T019 [P] [US1] Write failing API contract tests for `POST/GET/PUT/PATCH/DELETE /api/documents/` and `POST /api/documents/{id}/upload/` (JSON, multipart `.docx`, validation errors, pagination) in `tests/contract/test_documents_api.py`
-- [ ] T020 [P] [US1] Write failing integration tests covering Admin document CRUD, inline chunks, re-index action, and cascading delete in `tests/integration/test_document_admin.py`
+- [X] T017 [P] [US1] Write failing unit tests for `BaseDocumentParser`, `DocxDocumentParser` (paragraphs, tables, Persian/English text, invalid file error), and `PlainTextDocumentParser` in `tests/unit/test_docx_parser.py`
+- [X] T018 [P] [US1] Write failing unit tests for LangChain chunking offsets, `chunk_size`/`chunk_overlap` from `config/rag.json`, and `DocumentIngestionService` atomic transitions (`pending -> processing -> ready | failed`) in `tests/unit/test_chunking_and_ingestion.py`
+- [X] T019 [P] [US1] Write failing API contract tests for `POST/GET/PUT/PATCH/DELETE /api/documents/` and `POST /api/documents/{id}/upload/` (JSON, multipart `.docx`, validation errors, pagination) in `tests/contract/test_documents_api.py`
+- [X] T020 [P] [US1] Write failing integration tests covering Admin document CRUD, inline chunks, re-index action, and cascading delete in `tests/integration/test_document_admin.py`
 
 ### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Create `Document` (`id` UUID PK, `title` CharField max_length=255 db_index=True, `source_type` choices=['docx','text'], `source_file` FileField, `full_text` TextField, `language` choices=['fa','en','auto'] db_index=True, `metadata` JSONField, `ingestion_status` choices=['pending','processing','ready','failed'] db_index=True, `ingestion_error` TextField, `chunk_count` PositiveIntegerField, `checksum` CharField max_length=64 db_index=True, timestamps, `(ingestion_status, language)` index) and `DocumentChunk` (`id` UUID PK, `document` FK CASCADE, `chunk_index` PositiveIntegerField, `content` TextField, `normalized_content` TextField, `char_start`/`char_end`, `token_estimate`, `metadata` JSONField, `embedding` JSONField nullable, `UniqueConstraint(fields=['document', 'chunk_index'], name='uniq_document_chunk_index')`) models in `documents/models.py` and generate initial migrations in `documents/migrations/0001_initial.py`
-- [ ] T022 [P] [US1] Define `BaseDocumentParser` and `ParsedDocument` contracts in `documents/parsers/base.py`
-- [ ] T023 [P] [US1] Implement `DocxDocumentParser` extracting paragraphs, table rows, and core properties via `python-docx` in `documents/parsers/docx_parser.py`
-- [ ] T024 [P] [US1] Implement `PlainTextDocumentParser` in `documents/parsers/text_parser.py`
-- [ ] T025 [US1] Implement LangChain `RecursiveCharacterTextSplitter` wrapper configured from `config/rag.json` in `documents/services/chunking.py`
-- [ ] T026 [US1] Implement `DocumentIngestionService` (resolve parser via `ServiceRegistry`, extract and preserve `full_text`, compute SHA-256 `checksum`, create normalized `DocumentChunk` rows inside `transaction.atomic()`, record `ready`/`failed` state) in `documents/services/ingestion.py` (depends on T021–T025)
-- [ ] T027 [US1] Implement DRF serializers validating `.docx` extension, file size limits, and multipart JSON metadata in `documents/serializers.py`
-- [ ] T028 [US1] Implement `DocumentViewSet` (CRUD, filtering by `ingestion_status`/`language`, search, and `@action upload`) in `documents/views.py` and wire `/api/documents/` in `gozare/urls.py`
-- [ ] T029 [US1] Implement `DocumentAdmin` with `DocumentChunkInline`, ingestion status badges, full-text preview, search/filters, and "Re-index selected documents" admin action in `documents/admin.py`
+- [X] T021 [P] [US1] Create `Document` (`id` UUID PK, `title` CharField max_length=255 db_index=True, `source_type` choices=['docx','text'], `source_file` FileField, `full_text` TextField, `language` choices=['fa','en','auto'] db_index=True, `metadata` JSONField, `ingestion_status` choices=['pending','processing','ready','failed'] db_index=True, `ingestion_error` TextField, `chunk_count` PositiveIntegerField, `checksum` CharField max_length=64 db_index=True, timestamps, `(ingestion_status, language)` index) and `DocumentChunk` (`id` UUID PK, `document` FK CASCADE, `chunk_index` PositiveIntegerField, `content` TextField, `normalized_content` TextField, `char_start`/`char_end`, `token_estimate`, `metadata` JSONField, `embedding` JSONField nullable, `UniqueConstraint(fields=['document', 'chunk_index'], name='uniq_document_chunk_index')`) models in `documents/models.py` and generate initial migrations in `documents/migrations/0001_initial.py`
+- [X] T022 [P] [US1] Define `BaseDocumentParser` and `ParsedDocument` contracts in `documents/parsers/base.py`
+- [X] T023 [P] [US1] Implement `DocxDocumentParser` extracting paragraphs, table rows, and core properties via `python-docx` in `documents/parsers/docx_parser.py`
+- [X] T024 [P] [US1] Implement `PlainTextDocumentParser` in `documents/parsers/text_parser.py`
+- [X] T025 [US1] Implement LangChain `RecursiveCharacterTextSplitter` wrapper configured from `config/rag.json` in `documents/services/chunking.py`
+- [X] T026 [US1] Implement `DocumentIngestionService` (resolve parser via `ServiceRegistry`, extract and preserve `full_text`, compute SHA-256 `checksum`, create normalized `DocumentChunk` rows inside `transaction.atomic()`, record `ready`/`failed` state) in `documents/services/ingestion.py` (depends on T021–T025)
+- [X] T027 [US1] Implement DRF serializers validating `.docx` extension, file size limits, and multipart JSON metadata in `documents/serializers.py`
+- [X] T028 [US1] Implement `DocumentViewSet` (CRUD, filtering by `ingestion_status`/`language`, search, and `@action upload`) in `documents/views.py` and wire `/api/documents/` in `gozare/urls.py`
+- [X] T029 [US1] Implement `DocumentAdmin` with `DocumentChunkInline`, ingestion status badges, full-text preview, search/filters, and "Re-index selected documents" admin action in `documents/admin.py`
 
 **Checkpoint**: User Story 1 passes all unit, contract, and integration tests independently (MVP document management + DOCX ingestion ready).
 
@@ -107,7 +107,7 @@
 - [ ] T041 [US2] Implement `QuestionAnsweringService` orchestrating question persistence, `ServiceRegistry` retriever & LLM resolution, LangChain execution, citation construction, localized not-found handling, and `QueryLog` timing/error recording in `qa/services/rag.py` (depends on T034–T040)
 - [ ] T042 [US2] Implement DRF serializers (`AskRequestSerializer`, `CitationSerializer`, `QuestionSerializer`, `AnswerSerializer`, `HistorySerializer`) validating `top_k` bounds and filter UUIDs in `qa/serializers.py`
 - [ ] T043 [US2] Implement `AskAPIView`, `QuestionListView`, and `HistoryListView` in `qa/views.py` and wire `/api/ask/`, `/api/questions/`, `/api/history/` in `gozare/urls.py`
-- [ ] T044 [US2] Implement `QuestionAdmin`, read-only `AnswerAdmin` (formatted citations table), `QueryLogAdmin` (read-only telemetry), and an interactive in-Admin Q&A console view (`templates/admin/qa_console.html`) in `qa/admin.py`
+- [ ] T044 [US2] Implement `QuestionAdmin`, read-only `AnswerAdmin` (formatted citations table), `QueryLogAdmin` (read-only telemetry), and an interactive in-Admin Q&A console view (`templates/admin/qa_console.html`) using `DESIGN.md` CSS custom properties, logical RTL/LTR spacing, and zero emojis or hardcoded colors in `qa/admin.py`
 
 **Checkpoint**: User Stories 1 and 2 pass all tests independently — complete end-to-end RAG Q&A system is functional.
 
@@ -138,26 +138,26 @@
 
 ## Phase 6: User Story 4 - Dynamic Day/Night JSON Theming in Django Admin (Priority: P2)
 
-**Goal**: Load Night ("Arcane Archive") and Day ("Morning Archive") themes and `Vazirmatn`/`Inter`/`JetBrains Mono` typography from `themes/*.json` with an interactive Admin header theme switcher.
+**Goal**: Load Night ("Arcane Archive") and Day ("Morning Archive") themes, self-hosted `Pelak`/`JetBrains Mono`/`Material Symbols Outlined` typography (with `Vazirmatn`/`Inter` fallbacks), and `DESIGN.md` spacing/radius/motion tokens from `themes/*.json` with an interactive Admin header theme switcher verified across `375px` mobile and `1280px` desktop viewports.
 
-**Independent Test**: Run `pytest tests/unit/test_theme_loader.py tests/integration/test_theme_switcher.py` and verify `GET /api/themes/`, dynamic CSS custom properties matching `themes/night.json` and `themes/day.json`, and header theme switcher persistence.
+**Independent Test**: Run `pytest tests/unit/test_theme_loader.py tests/integration/test_theme_switcher.py`, verify `GET /api/themes/`, dynamic CSS custom properties matching `themes/night.json` and `themes/day.json`, header theme switcher persistence, and `375px`/`1280px` layout without overflow or AI-UI tells.
 
 ### Tests for User Story 4 (TDD — Write FIRST & Verify FAIL) ⚠️
 
 > **NOTE**: Write these tests FIRST and confirm they FAIL before writing theme JSONs, context processor, and templates.
 
-- [ ] T050 [P] [US4] Write failing unit tests validating `themes/night.json` ("Arcane Archive") and `themes/day.json` ("Morning Archive") schemas, required color keys, self-hosted font tokens (`Pelak`, `JetBrains Mono`, `Material Symbols Outlined`, fallbacks), and fallback on unknown theme IDs in `tests/unit/test_theme_loader.py`
-- [ ] T051 [P] [US4] Write failing integration tests verifying Admin rendered CSS variables match active theme JSON, `POST /admin-preferences/theme/` updates session preference, and `GET /api/themes/` returns valid metadata in `tests/integration/test_theme_switcher.py`
+- [ ] T050 [P] [US4] Write failing unit tests validating `themes/night.json` ("Arcane Archive") and `themes/day.json` ("Morning Archive") schemas against `DESIGN.md` (color tokens including `surface_alt`/`border`/`text_muted`, self-hosted font tokens `Pelak`/`JetBrains Mono`/`Material Symbols Outlined`, 4/8px spacing/radius tokens, and fallback on unknown theme IDs) in `tests/unit/test_theme_loader.py`
+- [ ] T051 [P] [US4] Write failing integration tests verifying Admin rendered CSS variables match active theme JSON, `POST /admin-preferences/theme/` updates session preference, `GET /api/themes/` returns valid metadata, and Admin templates avoid hardcoded hex colors/emoji icons in `tests/integration/test_theme_switcher.py`
 
 ### Implementation for User Story 4
 
-- [ ] T052 [P] [US4] Define Night "Arcane Archive" palette (`#0B1026`, `#151A35`, `#6C5CE7`, `#00D9C0`, `#F4B942`, `#F5F3FF`, `#FF6B6B`) and self-hosted font tokens (`Pelak` 300–900, `JetBrains Mono`, `Material Symbols Outlined`, `Vazirmatn`/`Inter` fallbacks) in `themes/night.json`
-- [ ] T053 [P] [US4] Define Day "Morning Archive" palette (`#FAF9F6`, `#FFFFFF`, `#5A4FCF`, `#00A896`, `#E6A817`, `#1E1E2F`, `#E63946`) and self-hosted font tokens (`Pelak` 300–900, `JetBrains Mono`, `Material Symbols Outlined`, `Vazirmatn`/`Inter` fallbacks) in `themes/day.json`
+- [ ] T052 [P] [US4] Define Night "Arcane Archive" palette (`#0B1026`, `#151A35`, `#10293A`, `#2D375E`, `#6C5CE7`, `#00D9C0`, `#F4B942`, `#F5F3FF`, `#94A3B8`, `#FF6B6B`), spacing/radius scale, and self-hosted font tokens (`Pelak` 300–900, `JetBrains Mono`, `Material Symbols Outlined`, `Vazirmatn`/`Inter` fallbacks) per `DESIGN.md` in `themes/night.json`
+- [ ] T053 [P] [US4] Define Day "Morning Archive" palette (`#FAF9F6`, `#FFFFFF`, `#F3F2EE`, `#E2E0D8`, `#5A4FCF`, `#00A896`, `#E6A817`, `#1E1E2F`, `#5A5A72`, `#E63946`), spacing/radius scale, and self-hosted font tokens (`Pelak` 300–900, `JetBrains Mono`, `Material Symbols Outlined`, `Vazirmatn`/`Inter` fallbacks) per `DESIGN.md` in `themes/day.json`
 - [ ] T054 [US4] Implement `core/context_processors.py` injecting active theme JSON tokens, theme choices, language choices, and RTL direction, and add `SetThemePreferenceView` (`/admin-preferences/theme/`) in `core/views.py` and `ThemesAPIView` (`GET /api/themes/`) in `qa/views.py`
-- [ ] T055 [US4] Implement `templates/admin/base_site.html` (embedding `assets/logo-mark.svg` header mark/favicon, injecting CSS custom properties from active theme JSON, plus header `fa`/`en` and Day/Night switchers) and `static/admin/css/gozare_theme.css` (declaring self-hosted `@font-face` rules from `assets/fonts/` and styling Admin headers, cards, inline tables, badges, RTL/LTR layout purely via CSS variables)
+- [ ] T055 [US4] Implement `templates/admin/base_site.html` (embedding `assets/logo-mark.svg` header mark/favicon, injecting CSS custom properties from active theme JSON, plus header `fa`/`en` and Day/Night switchers with `Material Symbols Outlined` icons and zero emojis) and `static/admin/css/gozare_theme.css` (declaring self-hosted `@font-face` rules from `assets/fonts/`, `DESIGN.md` 4/8px spacing/radius/type scale, hairline dividers avoiding card soup, `prefers-reduced-motion` support, RTL/LTR logical properties, and responsive `375px`/`1280px` rules)
 - [ ] T066 [P] [US4] Verify static serving of `assets/fonts/` (`Pelak-*`, `JetBrainsMono-Regular.woff2`, `material-symbols-outlined.woff2`), `assets/logo-mark.svg`, and `assets/logo-gozare.svg` plus `@font-face` / favicon rendering in `tests/integration/test_theme_switcher.py`
 
-**Checkpoint**: Django Admin dynamically renders and switches Day/Night JSON themes and `fa`/`en` languages cleanly.
+**Checkpoint**: Django Admin dynamically renders and switches Day/Night JSON themes and `fa`/`en` languages cleanly across `375px` mobile and `1280px` desktop viewports.
 
 ---
 
@@ -188,10 +188,10 @@
 
 **Purpose**: Final documentation, Admin screenshots, PDF compliance audit, technical decision log, and full CI/quickstart validation.
 
-- [ ] T061 [P] Author comprehensive `README.md` embedding `assets/banner-gozare.svg`, `assets/logo-gozare.svg`, and architectural diagrams (`assets/system-architecture.svg`, `assets/user-journey.svg`, `assets/rag-pipeline.svg`, `assets/service-extensibility.svg`), linking `docs/BRANDING.md`, quickstart Docker/local setup steps, API overview, sample test workflow, "How to add a new service" registry tutorial (LLM, Parser, Retriever/Embedding), and technical decision log / limitations
-- [ ] T062 Capture Django Admin screenshots covering Persian RTL + Night ("Arcane Archive"), English LTR + Day ("Morning Archive"), inline document chunks, and read-only Q&A answer/citations views into `assets/screenshots/` and link them in `README.md`
+- [ ] T061 [P] Author comprehensive `README.md` embedding `assets/banner-gozare.svg`, `assets/logo-gozare.svg`, and architectural diagrams (`assets/system-architecture.svg`, `assets/user-journey.svg`, `assets/rag-pipeline.svg`, `assets/service-extensibility.svg`), linking `DESIGN.md` and `docs/BRANDING.md`, quickstart Docker/local setup steps, API overview, sample test workflow, "How to add a new service" registry tutorial (LLM, Parser, Retriever/Embedding), and technical decision log / limitations (zero AI marketing filler)
+- [ ] T062 Capture Django Admin screenshots verified at `1280px` desktop and `375px` mobile covering Persian RTL + Night ("Arcane Archive"), English LTR + Day ("Morning Archive"), inline document chunks, and read-only Q&A answer/citations views into `assets/screenshots/` and link them in `README.md`
 - [ ] T063 Run full local TDD & CI parity check (`ruff check .`, `ruff format --check .`, `manage.py check`, `manage.py makemigrations --check --dry-run`, `manage.py spectacular --validate`, `pytest --cov`), plus `docker compose up --build` quickstart validation from `specs/001-gozare-doc-qa/quickstart.md`
-- [ ] T064 Self-review all deliverables against `پروژه LLM.pdf` checklist and `.specify/memory/constitution.md` v1.0.0 before zip packaging / presentation
+- [ ] T064 Self-review all deliverables against `پروژه LLM.pdf` checklist, `.specify/memory/constitution.md` v1.0.0, and `DESIGN.md` / anti-slop verification ledger before zip packaging / presentation
 
 ---
 

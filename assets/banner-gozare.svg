@@ -5,21 +5,22 @@
      role="img"
      aria-label="Gozare (گزاره) — Grounded bilingual document Q&amp;A powered by Django and LangChain.">
   <title>Gozare (گزاره) — Bilingual Document Q&amp;A System</title>
+  <desc>Target audience: evaluators, engineers, and admins. Technical message: Gozare is a grounded bilingual FA/EN document Q&amp;A platform built on Django Admin, DRF, LangChain, PostgreSQL, and OpenRouter. Viewing context: repository README hero banner (1200x300).</desc>
   <defs>
     <linearGradient id="bg-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#131c36" />
+      <stop offset="0%" stop-color="#0B1026" />
+      <stop offset="100%" stop-color="#151A35" />
     </linearGradient>
     <linearGradient id="accent-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#6366f1" />
-      <stop offset="100%" stop-color="#00d9c0" />
+      <stop offset="0%" stop-color="#6C5CE7" />
+      <stop offset="100%" stop-color="#00D9C0" />
     </linearGradient>
     <linearGradient id="emblem-mark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#6C5CE7" />
       <stop offset="100%" stop-color="#00A896" />
     </linearGradient>
     <pattern id="subtle-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f1f5f9" stroke-opacity="0.03" stroke-width="1" />
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F5F3FF" stroke-opacity="0.03" stroke-width="1" />
     </pattern>
   </defs>
 
@@ -29,25 +30,24 @@
 
   <!-- Unified Gozare Logo Mark (Top Right Safe Zone) -->
   <g transform="translate(1054, 42) scale(1.4)">
-    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#emblem-mark)" fill-opacity="0.22" stroke="#6366f1" stroke-opacity="0.55" stroke-width="1.5" />
-    <rect x="15" y="14" width="28" height="36" rx="5" fill="#0B1026" fill-opacity="0.35" stroke="#f1f5f9" stroke-opacity="0.8" stroke-width="2" />
-    <line x1="21" y1="24" x2="36" y2="24" stroke="#f1f5f9" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
-    <line x1="21" y1="32" x2="33" y2="32" stroke="#f1f5f9" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
-    <line x1="21" y1="40" x2="29" y2="40" stroke="#00d9c0" stroke-width="2.2" stroke-linecap="round" />
-    <circle cx="45" cy="43" r="8.5" fill="#0f172a" stroke="#f1f5f9" stroke-opacity="0.85" stroke-width="1.8" />
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#emblem-mark)" fill-opacity="0.22" stroke="#6C5CE7" stroke-opacity="0.55" stroke-width="1.5" />
+    <rect x="15" y="14" width="28" height="36" rx="5" fill="#0B1026" fill-opacity="0.35" stroke="#F5F3FF" stroke-opacity="0.85" stroke-width="2" />
+    <line x1="21" y1="24" x2="36" y2="24" stroke="#F5F3FF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="21" y1="32" x2="33" y2="32" stroke="#F5F3FF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="21" y1="40" x2="29" y2="40" stroke="#00D9C0" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="45" cy="43" r="8.5" fill="#0B1026" stroke="#F5F3FF" stroke-opacity="0.85" stroke-width="1.8" />
     <path d="M45 38.6 L46.1 41.9 L49.4 43 L46.1 44.1 L45 47.4 L43.9 44.1 L40.6 43 L43.9 41.9 Z" fill="#F4B942" />
   </g>
 
-  <!-- Watermark -->
+  <!-- Subtle Persian Brand Watermark -->
   <text x="1144"
         y="256"
         text-anchor="end"
-        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-        font-size="100"
+        font-family="'Pelak', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif"
+        font-size="96"
         font-weight="800"
-        letter-spacing="6"
-        fill="#f1f5f9"
-        fill-opacity="0.08">EDITION</text>
+        fill="#F5F3FF"
+        fill-opacity="0.06">گزاره</text>
 
   <!-- 4px Accent Bar -->
   <rect x="64" y="64" width="4" height="172" rx="2" fill="url(#accent-grad)" />
@@ -55,34 +55,34 @@
   <!-- Eyebrow / Series Label -->
   <text x="92"
         y="92"
-        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
         font-size="13"
         font-weight="700"
         letter-spacing="3.5"
-        fill="#6366f1">GOZARE · BILINGUAL DOCUMENT Q&amp;A</text>
+        fill="#00D9C0">GOZARE · BILINGUAL DOCUMENT Q&amp;A</text>
 
   <!-- Primary Title -->
   <text x="92"
         y="162"
-        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif"
+        font-family="'Pelak', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif"
         font-size="56"
         font-weight="700"
-        fill="#f1f5f9">Gozare — گزاره</text>
+        fill="#F5F3FF">Gozare — گزاره</text>
 
   <!-- Subtitle -->
   <text x="92"
         y="208"
-        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-family="'Pelak', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif"
         font-size="18"
         font-weight="600"
-        fill="#94a3b8">Grounded bilingual document Q&amp;A powered by Django and LangChain.</text>
+        fill="#94A3B8">Grounded bilingual document Q&amp;A powered by Django and LangChain.</text>
 
   <!-- Subtle Stack Metadata -->
   <text x="92"
         y="236"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
         font-size="12"
         font-weight="600"
         letter-spacing="1.2"
-        fill="#64748b">DJANGO ADMIN · DRF · LANGCHAIN · POSTGRESQL · OPENROUTER · FA/EN</text>
+        fill="#94A3B8">DJANGO ADMIN · DRF · LANGCHAIN · POSTGRESQL · OPENROUTER · FA/EN</text>
 </svg>

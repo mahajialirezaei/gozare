@@ -13,6 +13,14 @@ from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from rest_framework.test import APIClient
 
 
+@pytest.fixture(autouse=True)
+def isolated_media_root(settings: Any, tmp_path_factory: pytest.TempPathFactory) -> Any:
+    """Redirect MEDIA_ROOT to an isolated temporary directory during tests."""
+    media_dir = tmp_path_factory.mktemp("media")
+    settings.MEDIA_ROOT = media_dir
+    return media_dir
+
+
 @pytest.fixture
 def api_client() -> APIClient:
     """Return an unauthenticated DRF APIClient."""

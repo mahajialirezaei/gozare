@@ -5,6 +5,7 @@
      role="img"
      aria-label="Gozare (گزاره) Hybrid RAG Pipeline — Indexing, Bilingual Normalization, Hybrid Retrieval, Reranking, Grounded Generation, and Citations">
   <title>03 / RAG Pipeline — Gozare (گزاره)</title>
+  <desc>Target audience: ML and RAG engineers. Technical message: Indexing plus question-time hybrid BM25, TF-IDF, and optional embedding retrieval, reranking, grounded prompt, and QueryLog recording. Viewing context: README RAG section (1200x630).</desc>
   <defs>
     <linearGradient id="top-bar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#6C5CE7" />

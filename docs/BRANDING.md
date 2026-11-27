@@ -1,5 +1,7 @@
 # Brand & Product Identity Guidelines: Gozare (گزاره)
 
+> **Design Token Contract**: All palette hexes, spacing scale (`4px`/`8px`), border radii, type scale, motion rules (`prefers-reduced-motion`), and two-viewport (`375px` / `1280px`) requirements are formally defined in [`DESIGN.md`](../DESIGN.md).
+
 <div align="center">
   <img src="../assets/logo-gozare.svg" alt="Gozare — گزاره logo" />
 </div>
@@ -15,13 +17,17 @@
   2. **First-Class Bilingual UX** — Native Persian (`fa`, RTL) and English (`en`, LTR) parity in typography, labels, errors, and search normalization.
   3. **Calm Archive Aesthetic** — High-contrast, distraction-free Day (*Morning Archive*) and Night (*Arcane Archive*) admin themes.
 
-## 2. Visual Marks & Usage
+## 2. Visual Marks, Diagrams & Declared Visual Intent
 
-| Asset | Role | Usage Context |
-|-------|------|---------------|
-| [`assets/logo-mark.svg`](../assets/logo-mark.svg) | Standalone Icon & Favicon | Django Admin header mark (`32×32`), browser `<link rel="icon">`, compact badges (`>= 24px`) |
-| [`assets/logo-gozare.svg`](../assets/logo-gozare.svg) | Primary Horizontal Lockup | Documentation headers, login/admin splash branding, presentations |
-| [`assets/banner-gozare.svg`](../assets/banner-gozare.svg) | Repository Hero Banner (`1200×300`) | Top of `README.md` |
+| Asset | Role & Viewing Context | Target Audience & Technical Message |
+|-------|------------------------|-------------------------------------|
+| [`assets/logo-mark.svg`](../assets/logo-mark.svg) | Standalone Icon & Favicon (`32×32` header, `<link rel="icon">`) | Admin users & developers — grounded document frame paired with verified citation node |
+| [`assets/logo-gozare.svg`](../assets/logo-gozare.svg) | Primary Horizontal Lockup (`360×80`, `BRANDING.md`, `README.md`) | Readers & presenters — bilingual brand lockup (`Gozare · گزاره`) |
+| [`assets/banner-gozare.svg`](../assets/banner-gozare.svg) | Repository Hero Banner (`1200×300`, top of `README.md`) | Evaluators & engineers — bilingual grounded document Q&A stack (Django Admin, DRF, LangChain, PostgreSQL, OpenRouter) |
+| [`assets/system-architecture.svg`](../assets/system-architecture.svg) | Architecture Diagram (`1200×660`, `README.md`) | Backend & DevOps reviewers — layered Admin/DRF → `core/` → `documents/` & `qa/` → PostgreSQL/Docker/CI |
+| [`assets/user-journey.svg`](../assets/user-journey.svg) | Workflow Diagram (`1200×500`, `README.md`) | Product reviewers & admins — atomic ingestion flow + grounded retrieval-to-citation Q&A flow |
+| [`assets/rag-pipeline.svg`](../assets/rag-pipeline.svg) | RAG Deep-Dive Diagram (`1200×630`, `README.md`) | ML/RAG engineers — BM25 + TF-IDF + optional embeddings, reranking, grounded prompt, and `QueryLog` |
+| [`assets/service-extensibility.svg`](../assets/service-extensibility.svg) | Extensibility Diagram (`1200×490`, `README.md`) | Contributors — `ServiceRegistry` contracts, JSON theming/i18n, and TDD CI/CD gates |
 
 **Logo Rules**:
 - Maintain clear padding around the mark equal to at least `25%` of icon width.

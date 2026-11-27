@@ -5,6 +5,7 @@
      role="img"
      aria-label="Gozare (گزاره) Journey — From document ingestion to grounded answer with citations">
   <title>02 / Journey — From Document to Grounded Answer</title>
+  <desc>Target audience: product reviewers and admins. Technical message: Dual flows showing atomic DOCX/text ingestion and grounded retrieval-to-citation answering. Viewing context: README workflow section (1200x500).</desc>
   <defs>
     <linearGradient id="top-bar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#6C5CE7" />
