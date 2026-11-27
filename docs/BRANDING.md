@@ -21,7 +21,7 @@
 
 | Asset | Role & Viewing Context | Target Audience & Technical Message |
 |-------|------------------------|-------------------------------------|
-| [`assets/logo-mark.svg`](../assets/logo-mark.svg) | Standalone Icon & Favicon (`32×32` header, `<link rel="icon">`) | Admin users & developers — grounded document frame paired with verified citation node |
+| [`assets/logo-mark.svg`](../assets/logo-mark.svg) | Standalone Icon & Favicon (`32×32` header, `<link rel="icon">`) | Admin users & developers — architectural citation brackets `[ ]` framing passage bars with highlighted chunk and amber index pin |
 | [`assets/logo-gozare.svg`](../assets/logo-gozare.svg) | Primary Horizontal Lockup (`360×80`, `BRANDING.md`, `README.md`) | Readers & presenters — bilingual brand lockup (`Gozare · گزاره`) |
 | [`assets/banner-gozare.svg`](../assets/banner-gozare.svg) | Repository Hero Banner (`1200×300`, top of `README.md`) | Evaluators & engineers — bilingual grounded document Q&A stack (Django Admin, DRF, LangChain, PostgreSQL, OpenRouter) |
 | [`assets/system-architecture.svg`](../assets/system-architecture.svg) | Architecture Diagram (`1200×660`, `README.md`) | Backend & DevOps reviewers — layered Admin/DRF → `core/` → `documents/` & `qa/` → PostgreSQL/Docker/CI |
@@ -31,8 +31,8 @@
 
 **Logo Rules**:
 - Maintain clear padding around the mark equal to at least `25%` of icon width.
-- Never stretch, skew, or recolor gradients outside the approved Night/Day tokens.
-- Keep SVG assets self-contained (no `<style>` blocks or external webfont URLs) so GitHub and offline Docker containers render them identically.
+- Never stretch, skew, or recolor strokes/pins outside the approved Night/Day tokens in [`DESIGN.md`](../DESIGN.md), and never substitute generic AI sparkle icons.
+- SVG banners and diagrams MUST NOT reference external CDN webfont URLs; they declare relative `@font-face` rules pointing strictly to self-hosted `fonts/` (`assets/fonts/`) alongside system fallbacks (`'Vazirmatn'`, `system-ui`, `Tahoma`).
 
 ## 3. Typography System (Self-Hosted in `assets/fonts/`)
 

@@ -86,7 +86,7 @@ Strict `4px` / `8px` grid — zero arbitrary pixel one-offs:
 | Asset | Target Audience | Technical Message | Viewing Context |
 | :--- | :--- | :--- | :--- |
 | `assets/banner-gozare.svg` | Evaluators, engineers, stakeholders | Gozare (گزاره) is a bilingual FA/EN grounded document Q&A system built on Django Admin, DRF, LangChain, PostgreSQL, and OpenRouter | Top of `README.md` (`1200×300`) |
-| `assets/logo-mark.svg` | Admin users, developers | Grounded document & verified citation spark emblem | Django Admin header (`32×32`), favicon |
+| `assets/logo-mark.svg` | Admin users, developers | Architectural citation brackets `[ ]` framing passage bars with highlighted chunk and amber index pin | Django Admin header (`32×32`), favicon |
 | `assets/logo-gozare.svg` | Readers, presenters | Bilingual brand lockup (`Gozare · گزاره`) | `docs/BRANDING.md`, `README.md`, presentations |
 | `assets/system-architecture.svg` | Backend & DevOps reviewers | Layered architecture: Admin/DRF boundary → `core/` config/i18n/registry → `documents/` & `qa/` → PostgreSQL + Docker + CI | `README.md` architecture section (`1200×660`) |
 | `assets/user-journey.svg` | Product reviewers & admins | Dual flows: atomic DOCX/text ingestion and grounded retrieval-to-citation answering | `README.md` workflow section (`1200×500`) |

@@ -7,6 +7,13 @@
   <title>01 / System Architecture — Gozare (گزاره)</title>
   <desc>Target audience: backend and DevOps reviewers. Technical message: Gozare layers Django Admin/DRF over externalized core config/i18n/registries, document ingestion and LangChain RAG pipelines, and PostgreSQL/Docker/CI. Viewing context: README architecture section (1200x660).</desc>
   <defs>
+    <style type="text/css"><![CDATA[
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
+    ]]></style>
     <linearGradient id="top-bar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#6C5CE7" />
       <stop offset="100%" stop-color="#00D9C0" />

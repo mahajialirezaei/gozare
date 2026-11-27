@@ -5,40 +5,55 @@
      role="img"
      aria-label="Gozare — گزاره | Grounded Document Q&amp;A">
   <title>Gozare — گزاره</title>
-  <desc>Target audience: documentation readers and evaluators. Technical message: Bilingual brand lockup for Gozare grounded document Q&amp;A. Viewing context: docs/BRANDING.md, README.md, and presentations (360x80).</desc>
+  <desc>Target audience: documentation readers and evaluators. Technical message: Bilingual brand lockup pairing the citation-bracket mark with Pelak and JetBrains Mono typography from assets/fonts/. Viewing context: docs/BRANDING.md, README.md, and presentations (360x80).</desc>
   <defs>
-    <linearGradient id="lockup-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1026" />
-      <stop offset="100%" stop-color="#151A35" />
-    </linearGradient>
-    <linearGradient id="lockup-mark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6C5CE7" />
-      <stop offset="100%" stop-color="#00D9C0" />
-    </linearGradient>
-    <linearGradient id="lockup-spark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F4B942" />
-      <stop offset="100%" stop-color="#FFD166" />
-    </linearGradient>
+    <style type="text/css"><![CDATA[
+      @font-face {
+        font-family: 'Pelak';
+        src: url('fonts/Pelak-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Pelak';
+        src: url('fonts/Pelak-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Pelak';
+        src: url('fonts/Pelak-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
+        font-weight: 400 700;
+        font-style: normal;
+      }
+    ]]></style>
   </defs>
 
-  <!-- Adaptive High-Contrast Pill Container -->
-  <rect x="2" y="2" width="356" height="76" rx="16" fill="url(#lockup-bg)" stroke="#6C5CE7" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- Crisp Arcane Archive Container -->
+  <rect x="2" y="2" width="356" height="76" rx="14" fill="#0B1026" stroke="#2D375E" stroke-width="1.5" />
 
-  <!-- Embedded Brand Mark (Scaled 0.875 at x=12, y=12) -->
+  <!-- Unified Citation-Bracket Brand Mark (Scaled 0.875 at x=12, y=12) -->
   <g transform="translate(12, 12) scale(0.875)">
-    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#lockup-mark)" />
-    <rect x="15" y="14" width="28" height="36" rx="5" fill="#0B1026" fill-opacity="0.28" stroke="#F5F3FF" stroke-width="2.2" />
-    <line x1="21" y1="24" x2="36" y2="24" stroke="#F5F3FF" stroke-width="2.5" stroke-linecap="round" />
-    <line x1="21" y1="32" x2="33" y2="32" stroke="#F5F3FF" stroke-width="2.5" stroke-linecap="round" />
-    <line x1="21" y1="40" x2="29" y2="40" stroke="#00D9C0" stroke-width="2.5" stroke-linecap="round" />
-    <circle cx="45" cy="43" r="9" fill="#0B1026" stroke="#F5F3FF" stroke-width="2" />
-    <path d="M45 38.2 L46.3 41.7 L49.8 43 L46.3 44.3 L45 47.8 L43.7 44.3 L40.2 43 L43.7 41.7 Z" fill="url(#lockup-spark)" />
+    <rect x="4" y="4" width="56" height="56" rx="12" fill="#0B1026" stroke="#2D375E" stroke-width="1.5" />
+    <rect x="8" y="8" width="48" height="48" rx="9" fill="#151A35" />
+    <path d="M22 16 H15 V48 H22" fill="none" stroke="#6C5CE7" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter" />
+    <rect x="24" y="20" width="17" height="3.5" rx="1.75" fill="#F5F3FF" fill-opacity="0.88" />
+    <rect x="24" y="30" width="20" height="4.5" rx="2" fill="#00D9C0" />
+    <rect x="24" y="41" width="13" height="3.5" rx="1.75" fill="#94A3B8" fill-opacity="0.85" />
+    <path d="M43 16 H49 V25.5 M49 38.5 V48 H43" fill="none" stroke="#00D9C0" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" />
+    <rect x="46" y="29" width="6.5" height="6.5" rx="1.5" fill="#F4B942" />
   </g>
 
   <!-- Wordmark -->
   <text x="82"
         y="39"
-        font-family="Pelak, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif"
         font-size="24"
         font-weight="700"
         fill="#F5F3FF">Gozare · گزاره</text>
@@ -46,9 +61,9 @@
   <!-- Tagline -->
   <text x="82"
         y="59"
-        font-family="Pelak, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-        font-size="11.5"
-        font-weight="500"
-        letter-spacing="1.4"
+        font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="11"
+        font-weight="600"
+        letter-spacing="1.2"
         fill="#00D9C0">GROUNDED BILINGUAL DOC Q&amp;A</text>
 </svg>
