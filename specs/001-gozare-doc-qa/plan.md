@@ -69,7 +69,16 @@ gozare/                            # Repository root
 │       └── ci.yml                 # GitHub Actions CI/CD (ruff, i18n, migrations, pytest+Postgres, schema, Docker smoke)
 ├── assets/
 │   ├── banner-gozare.svg          # 1200x300 project banner (alex-banner-generation spec)
+│   ├── logo-gozare.svg            # Horizontal SVG brand lockup (Gozare · گزاره)
+│   ├── logo-mark.svg              # Standalone SVG icon mark & favicon
+│   ├── system-architecture.svg    # 01 / System architecture diagram for README
+│   ├── user-journey.svg           # 02 / Document-to-answer journey diagram for README
+│   ├── rag-pipeline.svg           # 03 / Hybrid RAG pipeline diagram for README
+│   ├── service-extensibility.svg  # 04 / Pluggable registry, theming & CI/CD diagram for README
+│   ├── fonts/                     # Self-hosted Pelak (300-900), JetBrains Mono, Material Symbols Outlined
 │   └── screenshots/               # Admin UI screenshots (fa/en, day/night)
+├── docs/
+│   └── BRANDING.md                # PM brand positioning, logo usage, color & typography guidelines
 ├── config/
 │   ├── rag.json                   # Externalized chunking, retrieval weights, top-k, OpenRouter defaults
 │   ├── prompts.json               # Externalized grounded RAG prompts & localized fallback templates

@@ -14,6 +14,10 @@
       <stop offset="0%" stop-color="#6366f1" />
       <stop offset="100%" stop-color="#00d9c0" />
     </linearGradient>
+    <linearGradient id="emblem-mark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C5CE7" />
+      <stop offset="100%" stop-color="#00A896" />
+    </linearGradient>
     <pattern id="subtle-grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f1f5f9" stroke-opacity="0.03" stroke-width="1" />
     </pattern>
@@ -23,13 +27,15 @@
   <rect width="1200" height="300" fill="url(#bg-glow)" />
   <rect width="1200" height="300" fill="url(#subtle-grid)" />
 
-  <!-- Subtle Geometric Archive Emblem (Top Right Safe Zone) -->
-  <g transform="translate(1056, 42)" opacity="0.24" fill="none" stroke="#6366f1" stroke-width="2">
-    <rect x="0" y="0" width="84" height="92" rx="10" />
-    <rect x="12" y="12" width="60" height="68" rx="6" stroke="#00d9c0" stroke-opacity="0.75" />
-    <line x1="24" y1="32" x2="60" y2="32" stroke="#f1f5f9" stroke-width="2" />
-    <line x1="24" y1="46" x2="54" y2="46" stroke="#f1f5f9" stroke-width="2" />
-    <line x1="24" y1="60" x2="46" y2="60" stroke="#f1f5f9" stroke-width="2" />
+  <!-- Unified Gozare Logo Mark (Top Right Safe Zone) -->
+  <g transform="translate(1054, 42) scale(1.4)">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#emblem-mark)" fill-opacity="0.22" stroke="#6366f1" stroke-opacity="0.55" stroke-width="1.5" />
+    <rect x="15" y="14" width="28" height="36" rx="5" fill="#0B1026" fill-opacity="0.35" stroke="#f1f5f9" stroke-opacity="0.8" stroke-width="2" />
+    <line x1="21" y1="24" x2="36" y2="24" stroke="#f1f5f9" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="21" y1="32" x2="33" y2="32" stroke="#f1f5f9" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="21" y1="40" x2="29" y2="40" stroke="#00d9c0" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="45" cy="43" r="8.5" fill="#0f172a" stroke="#f1f5f9" stroke-opacity="0.85" stroke-width="1.8" />
+    <path d="M45 38.6 L46.1 41.9 L49.4 43 L46.1 44.1 L45 47.4 L43.9 44.1 L40.6 43 L43.9 41.9 Z" fill="#F4B942" />
   </g>
 
   <!-- Watermark -->

@@ -1,0 +1,1 @@
+"""Gozare automated test suite."""

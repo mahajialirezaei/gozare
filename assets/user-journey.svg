@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 500"
+     width="1200"
+     height="500"
+     role="img"
+     aria-label="Gozare (گزاره) Journey — From document ingestion to grounded answer with citations">
+  <title>02 / Journey — From Document to Grounded Answer</title>
+  <defs>
+    <linearGradient id="top-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6C5CE7" />
+      <stop offset="100%" stop-color="#00D9C0" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+  </defs>
+
+  <!-- Canvas & Top Accent Bar -->
+  <rect width="1200" height="500" fill="#0B1026" />
+  <rect x="0" y="0" width="1200" height="4" fill="url(#top-bar)" />
+
+  <!-- Header -->
+  <text x="48" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#00D9C0">02 / JOURNEY</text>
+  <text x="48" y="76" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif" font-size="30" font-weight="700" fill="#F5F3FF">From document to answer</text>
+  <text x="48" y="102" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" fill="#94A3B8">Two connected paths: ingest verifiable evidence, then ask a question grounded in stored passages.</text>
+
+  <!-- Path A Label -->
+  <text x="48" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#00D9C0">A / DOCUMENT INGESTION</text>
+
+  <!-- Path A Cards (w=252, gap=32) -->
+  <rect x="48" y="162" width="252" height="90" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+  <text x="68" y="196" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Submit</text>
+  <text x="68" y="222" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94A3B8">Admin or API · DOCX or text</text>
+
+  <line x1="300" y1="207" x2="330" y2="207" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="332" y="162" width="252" height="90" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+  <text x="352" y="196" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Parse &amp; store</text>
+  <text x="352" y="222" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94A3B8">Extract full_text + SHA-256</text>
+
+  <line x1="584" y1="207" x2="614" y2="207" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="616" y="162" width="252" height="90" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+  <text x="636" y="196" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Chunk &amp; normalize</text>
+  <text x="636" y="222" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94A3B8">LangChain splitter + fa/en text</text>
+
+  <line x1="868" y1="207" x2="898" y2="207" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="900" y="162" width="252" height="90" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.6" />
+  <text x="920" y="196" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Ready index</text>
+  <text x="920" y="222" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#CBD5E1">Searchable DocumentChunks</text>
+
+  <!-- Path B Label -->
+  <text x="48" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#00D9C0">B / QUESTION REQUEST</text>
+
+  <!-- Path B Cards -->
+  <rect x="48" y="318" width="252" height="90" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+  <text x="68" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Ask</text>
+  <text x="68" y="378" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94A3B8">POST /api/ask/ or Admin Console</text>
+
+  <line x1="300" y1="363" x2="330" y2="363" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="332" y="318" width="252" height="90" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+  <text x="352" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Retrieve &amp; rerank</text>
+  <text x="352" y="378" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94A3B8">Hybrid BM25 + TF-IDF + filters</text>
+
+  <line x1="584" y1="363" x2="614" y2="363" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="616" y="318" width="252" height="90" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+  <text x="636" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Generate + ground</text>
+  <text x="636" y="378" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94A3B8">LangChain + OpenRouter LLM</text>
+
+  <line x1="868" y1="363" x2="898" y2="363" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="900" y="318" width="252" height="90" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.6" />
+  <text x="920" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Return + record</text>
+  <text x="920" y="378" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#CBD5E1">Answer, citations or not-found</text>
+
+  <!-- Footer Note -->
+  <text x="48" y="462" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#94A3B8">Document ingestion commits chunks atomically inside a transaction; every question persists Answer + QueryLog telemetry.</text>
+</svg>

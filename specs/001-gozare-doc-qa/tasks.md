@@ -25,6 +25,7 @@
 - [X] T005 [P] Externalize grounded RAG system/user prompt templates and localized `fa`/`en` not-found messages into `config/prompts.json`
 - [X] T006 [P] Externalize supported language catalog (`fa` RTL and `en` LTR metadata) into `config/languages.json`
 - [X] T007 [P] Create GitHub Actions CI/CD workflow running `ruff check`, `ruff format --check`, `compilemessages`, `makemigrations --check --dry-run`, `pytest --cov` against a `postgres:16-alpine` service container, OpenAPI schema validation, and Docker Compose health smoke check in `.github/workflows/ci.yml`
+- [X] T065 [P] Create unified SVG platform logo (`assets/logo-gozare.svg`), icon mark/favicon (`assets/logo-mark.svg`), aligned hero banner (`assets/banner-gozare.svg`), 4 themed README architecture/pipeline diagrams (`assets/system-architecture.svg`, `assets/user-journey.svg`, `assets/rag-pipeline.svg`, `assets/service-extensibility.svg`), and PM brand guidelines (`docs/BRANDING.md`) covering self-hosted `Pelak`, `JetBrains Mono`, and `Material Symbols Outlined` fonts in `assets/fonts/`
 
 ---
 
@@ -34,15 +35,15 @@
 
 **⚠️ CRITICAL**: No user story implementation begins until these foundational tasks and their TDD smoke tests pass.
 
-- [ ] T008 Initialize Django project entrypoints (`manage.py`, `gozare/__init__.py`, `gozare/wsgi.py`, `gozare/asgi.py`) and initial URL routing shell in `gozare/urls.py`
-- [ ] T009 Implement environment- and JSON-driven settings (PostgreSQL 16 via `DATABASE_URL` with `CONN_MAX_AGE` and SQLite local fallback, `LOCALE_PATHS`, DRF, `drf-spectacular`, `GOZARE_SERVICES` registry map) in `gozare/settings.py`
-- [ ] T010 [P] Write failing TDD unit tests for JSON config validation (`rag.json`, `prompts.json`, `languages.json`, `themes/*.json`) and lazy `ServiceRegistry` resolution/errors in `tests/unit/test_core_registry_and_config.py`
-- [ ] T011 [P] Write failing TDD unit tests for Persian/Arabic character normalization (`ي→ی`, `ك→ک`, ZWNJ, diacritic stripping) and bilingual tokenization in `tests/unit/test_text_utils.py`
-- [ ] T012 Implement schema-validated JSON loaders (`load_rag_config`, `load_prompts_config`, `load_languages_config`, `load_themes`) in `core/config_loader.py` (green for T010)
-- [ ] T013 [P] Implement generic lazy `ServiceRegistry` supporting dotted-path imports and explicit class registration in `core/registry.py` (green for T010)
-- [ ] T014 [P] Implement Persian/English text normalization and bilingual tokenizer in `core/text_utils.py` (green for T011)
-- [ ] T015 [P] Implement localized DRF custom exception handler returning the uniform `{error: {code, message, details}}` envelope in `core/exceptions.py`
-- [ ] T016 [P] Configure shared pytest fixtures (`api_client`, `admin_client`, sample `.docx` byte generator, deterministic `FakeListChatModel` LLM provider) in `tests/conftest.py`
+- [X] T008 Initialize Django project entrypoints (`manage.py`, `gozare/__init__.py`, `gozare/wsgi.py`, `gozare/asgi.py`) and initial URL routing shell in `gozare/urls.py`
+- [X] T009 Implement environment- and JSON-driven settings (PostgreSQL 16 via `DATABASE_URL` with `CONN_MAX_AGE` and SQLite local fallback, `LOCALE_PATHS`, `STATICFILES_DIRS` serving `static/` and `assets/`, DRF, `drf-spectacular`, `GOZARE_SERVICES` registry map) in `gozare/settings.py`
+- [X] T010 [P] Write failing TDD unit tests for JSON config validation (`rag.json`, `prompts.json`, `languages.json`, `themes/*.json`) and lazy `ServiceRegistry` resolution/errors in `tests/unit/test_core_registry_and_config.py`
+- [X] T011 [P] Write failing TDD unit tests for Persian/Arabic character normalization (`ي→ی`, `ك→ک`, ZWNJ, diacritic stripping) and bilingual tokenization in `tests/unit/test_text_utils.py`
+- [X] T012 Implement schema-validated JSON loaders (`load_rag_config`, `load_prompts_config`, `load_languages_config`, `load_themes`) in `core/config_loader.py` (green for T010)
+- [X] T013 [P] Implement generic lazy `ServiceRegistry` supporting dotted-path imports and explicit class registration in `core/registry.py` (green for T010)
+- [X] T014 [P] Implement Persian/English text normalization and bilingual tokenizer in `core/text_utils.py` (green for T011)
+- [X] T015 [P] Implement localized DRF custom exception handler returning the uniform `{error: {code, message, details}}` envelope in `core/exceptions.py`
+- [X] T016 [P] Configure shared pytest fixtures (`api_client`, `admin_client`, sample `.docx` byte generator, deterministic `FakeListChatModel` LLM provider) in `tests/conftest.py`
 
 **Checkpoint**: Foundation ready — `pytest tests/unit/test_core_* tests/unit/test_text_utils.py` passes and `python manage.py check` succeeds.
 
@@ -145,15 +146,16 @@
 
 > **NOTE**: Write these tests FIRST and confirm they FAIL before writing theme JSONs, context processor, and templates.
 
-- [ ] T050 [P] [US4] Write failing unit tests validating `themes/night.json` ("Arcane Archive") and `themes/day.json` ("Morning Archive") schemas, required color keys, font stacks (`Vazirmatn`, `Inter`, `JetBrains Mono`), and fallback on unknown theme IDs in `tests/unit/test_theme_loader.py`
+- [ ] T050 [P] [US4] Write failing unit tests validating `themes/night.json` ("Arcane Archive") and `themes/day.json` ("Morning Archive") schemas, required color keys, self-hosted font tokens (`Pelak`, `JetBrains Mono`, `Material Symbols Outlined`, fallbacks), and fallback on unknown theme IDs in `tests/unit/test_theme_loader.py`
 - [ ] T051 [P] [US4] Write failing integration tests verifying Admin rendered CSS variables match active theme JSON, `POST /admin-preferences/theme/` updates session preference, and `GET /api/themes/` returns valid metadata in `tests/integration/test_theme_switcher.py`
 
 ### Implementation for User Story 4
 
-- [ ] T052 [P] [US4] Define Night "Arcane Archive" palette (`#0B1026`, `#151A35`, `#6C5CE7`, `#00D9C0`, `#F4B942`, `#F5F3FF`, `#FF6B6B`) and font tokens (`Vazirmatn`, `Inter`, `JetBrains Mono`) in `themes/night.json`
-- [ ] T053 [P] [US4] Define Day "Morning Archive" palette (`#FAF9F6`, `#FFFFFF`, `#5A4FCF`, `#00A896`, `#E6A817`, `#1E1E2F`, `#E63946`) and font tokens (`Vazirmatn`, `Inter`, `JetBrains Mono`) in `themes/day.json`
+- [ ] T052 [P] [US4] Define Night "Arcane Archive" palette (`#0B1026`, `#151A35`, `#6C5CE7`, `#00D9C0`, `#F4B942`, `#F5F3FF`, `#FF6B6B`) and self-hosted font tokens (`Pelak` 300–900, `JetBrains Mono`, `Material Symbols Outlined`, `Vazirmatn`/`Inter` fallbacks) in `themes/night.json`
+- [ ] T053 [P] [US4] Define Day "Morning Archive" palette (`#FAF9F6`, `#FFFFFF`, `#5A4FCF`, `#00A896`, `#E6A817`, `#1E1E2F`, `#E63946`) and self-hosted font tokens (`Pelak` 300–900, `JetBrains Mono`, `Material Symbols Outlined`, `Vazirmatn`/`Inter` fallbacks) in `themes/day.json`
 - [ ] T054 [US4] Implement `core/context_processors.py` injecting active theme JSON tokens, theme choices, language choices, and RTL direction, and add `SetThemePreferenceView` (`/admin-preferences/theme/`) in `core/views.py` and `ThemesAPIView` (`GET /api/themes/`) in `qa/views.py`
-- [ ] T055 [US4] Implement `templates/admin/base_site.html` (injecting CSS custom properties from active theme JSON plus header `fa`/`en` and Day/Night switchers) and `static/admin/css/gozare_theme.css` (styling Admin headers, cards, inline tables, badges, RTL/LTR layout, and fonts purely via CSS variables)
+- [ ] T055 [US4] Implement `templates/admin/base_site.html` (embedding `assets/logo-mark.svg` header mark/favicon, injecting CSS custom properties from active theme JSON, plus header `fa`/`en` and Day/Night switchers) and `static/admin/css/gozare_theme.css` (declaring self-hosted `@font-face` rules from `assets/fonts/` and styling Admin headers, cards, inline tables, badges, RTL/LTR layout purely via CSS variables)
+- [ ] T066 [P] [US4] Verify static serving of `assets/fonts/` (`Pelak-*`, `JetBrainsMono-Regular.woff2`, `material-symbols-outlined.woff2`), `assets/logo-mark.svg`, and `assets/logo-gozare.svg` plus `@font-face` / favicon rendering in `tests/integration/test_theme_switcher.py`
 
 **Checkpoint**: Django Admin dynamically renders and switches Day/Night JSON themes and `fa`/`en` languages cleanly.
 
@@ -186,7 +188,7 @@
 
 **Purpose**: Final documentation, Admin screenshots, PDF compliance audit, technical decision log, and full CI/quickstart validation.
 
-- [ ] T061 [P] Author comprehensive `README.md` embedding `assets/banner-gozare.svg`, quickstart Docker/local setup steps, API overview, sample test workflow, "How to add a new service" registry tutorial (LLM, Parser, Retriever/Embedding), and technical decision log / limitations
+- [ ] T061 [P] Author comprehensive `README.md` embedding `assets/banner-gozare.svg`, `assets/logo-gozare.svg`, and architectural diagrams (`assets/system-architecture.svg`, `assets/user-journey.svg`, `assets/rag-pipeline.svg`, `assets/service-extensibility.svg`), linking `docs/BRANDING.md`, quickstart Docker/local setup steps, API overview, sample test workflow, "How to add a new service" registry tutorial (LLM, Parser, Retriever/Embedding), and technical decision log / limitations
 - [ ] T062 Capture Django Admin screenshots covering Persian RTL + Night ("Arcane Archive"), English LTR + Day ("Morning Archive"), inline document chunks, and read-only Q&A answer/citations views into `assets/screenshots/` and link them in `README.md`
 - [ ] T063 Run full local TDD & CI parity check (`ruff check .`, `ruff format --check .`, `manage.py check`, `manage.py makemigrations --check --dry-run`, `manage.py spectacular --validate`, `pytest --cov`), plus `docker compose up --build` quickstart validation from `specs/001-gozare-doc-qa/quickstart.md`
 - [ ] T064 Self-review all deliverables against `پروژه LLM.pdf` checklist and `.specify/memory/constitution.md` v1.0.0 before zip packaging / presentation

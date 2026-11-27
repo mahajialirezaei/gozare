@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 360 80"
+     width="360"
+     height="80"
+     role="img"
+     aria-label="Gozare — گزاره | Grounded Document Q&amp;A">
+  <title>Gozare — گزاره</title>
+  <defs>
+    <linearGradient id="lockup-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1026" />
+      <stop offset="100%" stop-color="#151A35" />
+    </linearGradient>
+    <linearGradient id="lockup-mark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C5CE7" />
+      <stop offset="100%" stop-color="#00D9C0" />
+    </linearGradient>
+    <linearGradient id="lockup-spark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4B942" />
+      <stop offset="100%" stop-color="#FFD166" />
+    </linearGradient>
+  </defs>
+
+  <!-- Adaptive High-Contrast Pill Container -->
+  <rect x="2" y="2" width="356" height="76" rx="16" fill="url(#lockup-bg)" stroke="#6C5CE7" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Embedded Brand Mark (Scaled 0.875 at x=12, y=12) -->
+  <g transform="translate(12, 12) scale(0.875)">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#lockup-mark)" />
+    <rect x="15" y="14" width="28" height="36" rx="5" fill="#0B1026" fill-opacity="0.28" stroke="#F5F3FF" stroke-width="2.2" />
+    <line x1="21" y1="24" x2="36" y2="24" stroke="#F5F3FF" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="21" y1="32" x2="33" y2="32" stroke="#F5F3FF" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="21" y1="40" x2="29" y2="40" stroke="#00D9C0" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="45" cy="43" r="9" fill="#0B1026" stroke="#F5F3FF" stroke-width="2" />
+    <path d="M45 38.2 L46.3 41.7 L49.8 43 L46.3 44.3 L45 47.8 L43.7 44.3 L40.2 43 L43.7 41.7 Z" fill="url(#lockup-spark)" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="82"
+        y="39"
+        font-family="Pelak, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="24"
+        font-weight="700"
+        fill="#F5F3FF">Gozare · گزاره</text>
+
+  <!-- Tagline -->
+  <text x="82"
+        y="59"
+        font-family="Pelak, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="11.5"
+        font-weight="500"
+        letter-spacing="1.4"
+        fill="#00D9C0">GROUNDED BILINGUAL DOC Q&amp;A</text>
+</svg>

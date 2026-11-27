@@ -58,6 +58,7 @@
 - **Alternatives Considered**:
   - *Django `unittest` runner only*: Rejected in favor of `pytest-django` for cleaner parametrized fixtures, clearer TDD failure output, and coverage reporting.
 
-## 6. Project Banner (`alex-banner-generation`)
+## 6. Brand Identity, SVG Assets & Self-Hosted Typography
 
-- **Decision**: Because `.github/muscles/generate-banner.cjs` from `Alex_ACT_Edition` is absent in this repo, `assets/banner-gozare.svg` was authored directly as a self-contained `1200×300` GitHub-safe SVG matching the `alex-banner-generation` visual system (`#0f172a` canvas, 4px `#6366f1` accent bar, `56px` `#f1f5f9` title, `18px` `#94a3b8` subtitle, `100px` `EDITION` watermark, zero `<style>` tags, `<title>` + `aria-label` accessibility).
+- **Banner & Logos**: Because `.github/muscles/generate-banner.cjs` from `Alex_ACT_Edition` is absent in this repo, `assets/banner-gozare.svg` (`1200×300`) was authored directly as a self-contained GitHub-safe SVG matching the `alex-banner-generation` visual system (`#0f172a` canvas, 4px `#6366f1` accent bar, `56px` `#f1f5f9` title, `18px` `#94a3b8` subtitle, `100px` `EDITION` watermark, zero `<style>` tags, `<title>` + `aria-label`). Unified platform marks `assets/logo-mark.svg` (Admin header icon + `<link rel="icon">`) and `assets/logo-gozare.svg` (horizontal lockup) plus PM brand guidelines (`docs/BRANDING.md`) establish one cohesive visual identity across README, Admin, and docs.
+- **Self-Hosted Fonts (`assets/fonts/`)**: Rather than relying on external CDN font requests inside Dockerized or offline environments, Django serves the project's self-hosted `Pelak` geometric Persian/Latin family (`300`–`900` `.woff2`/`.ttf`), `JetBrainsMono-Regular.woff2`, and `material-symbols-outlined.woff2` directly from `assets/fonts/` via `STATICFILES_DIRS` and `@font-face` declarations driven by `themes/*.json` (with `Vazirmatn`/`Inter`/system fallbacks).
