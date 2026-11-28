@@ -3,20 +3,68 @@
 
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Gozare Admin') }}{% endblock %}
 
+{% block extrahead %}
+{{ block.super }}
+<link rel="icon" type="image/svg+xml" href="{% static 'logo-mark.svg' %}">
+<style>
+  :root {
+    --gz-base: {{ gozare_theme.colors.base }};
+    --gz-surface: {{ gozare_theme.colors.surface }};
+    --gz-surface-alt: {{ gozare_theme.colors.surface_alt }};
+    --gz-border: {{ gozare_theme.colors.border }};
+    --gz-primary: {{ gozare_theme.colors.primary }};
+    --gz-accent: {{ gozare_theme.colors.accent }};
+    --gz-highlight: {{ gozare_theme.colors.highlight }};
+    --gz-text: {{ gozare_theme.colors.text }};
+    --gz-text-muted: {{ gozare_theme.colors.text_muted }};
+    --gz-danger: {{ gozare_theme.colors.danger }};
+    --gz-font-sans: {{ gozare_theme.fonts.sans|safe }};
+    --gz-font-mono: {{ gozare_theme.fonts.mono|safe }};
+    --gz-font-icon: {{ gozare_theme.fonts.icon|safe }};
+    --gz-space-1: {{ gozare_theme.spacing.space_1 }};
+    --gz-space-2: {{ gozare_theme.spacing.space_2 }};
+    --gz-space-3: {{ gozare_theme.spacing.space_3 }};
+    --gz-space-4: {{ gozare_theme.spacing.space_4 }};
+    --gz-space-6: {{ gozare_theme.spacing.space_6 }};
+    --gz-space-8: {{ gozare_theme.spacing.space_8 }};
+    --gz-radius-sm: {{ gozare_theme.radius.sm }};
+    --gz-radius-md: {{ gozare_theme.radius.md }};
+    --gz-radius-lg: {{ gozare_theme.radius.lg }};
+  }
+</style>
+<link rel="stylesheet" href="{% static 'admin/css/gozare_theme.css' %}">
+{% endblock %}
+
 {% block branding %}
 <div id="site-name">
-  <a href="{% url 'admin:index' %}">{% trans "Gozare (گزاره)" %}</a>
+  <a href="{% url 'admin:index' %}" class="gz-brand-link">
+    <img src="{% static 'logo-mark.svg' %}" alt="{% trans 'Gozare (گزاره)' %}" class="gz-brand-mark">
+    <span>{% trans "Gozare (گزاره)" %}</span>
+  </a>
 </div>
 {% endblock %}
 
 {% block userlinks %}
-<form method="post" action="{% url 'admin-set-language' %}" style="display:inline-flex;align-items:center;gap:4px;margin-inline-end:8px;">
+<form method="post" action="{% url 'admin-set-language' %}" class="gz-switcher-form">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <span class="material-symbols-outlined" aria-hidden="true">translate</span>
   <label for="gozare-lang-select" class="visually-hidden">{% trans "Language" %}</label>
-  <select id="gozare-lang-select" name="language" onchange="this.form.submit()">
-    <option value="fa"{% if LANGUAGE_CODE == "fa" %} selected{% endif %}>فارسی</option>
-    <option value="en"{% if LANGUAGE_CODE == "en" %} selected{% endif %}>English</option>
+  <select id="gozare-lang-select" name="language" class="gz-switcher-select" onchange="this.form.submit()">
+    {% for lang in gozare_languages %}
+    <option value="{{ lang.code }}"{% if gozare_current_language == lang.code %} selected{% endif %}>{{ lang.native_name }}</option>
+    {% endfor %}
+  </select>
+</form>
+<form method="post" action="{% url 'admin-set-theme' %}" class="gz-switcher-form">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <span class="material-symbols-outlined" aria-hidden="true">{% if gozare_theme_id == "day" %}light_mode{% else %}dark_mode{% endif %}</span>
+  <label for="gozare-theme-select" class="visually-hidden">{% trans "Theme" %}</label>
+  <select id="gozare-theme-select" name="theme" class="gz-switcher-select" onchange="this.form.submit()">
+    {% for theme in gozare_themes %}
+    <option value="{{ theme.id }}"{% if gozare_theme_id == theme.id %} selected{% endif %}>{{ theme.name }}</option>
+    {% endfor %}
   </select>
 </form>
 {{ block.super }}

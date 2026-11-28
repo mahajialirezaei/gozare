@@ -1,0 +1,36 @@
+{
+  "id": "day",
+  "name": "Morning Archive",
+  "native_name": "بایگانی روزانه",
+  "mode": "light",
+  "colors": {
+    "base": "#FAF9F6",
+    "surface": "#FFFFFF",
+    "surface_alt": "#F3F2EE",
+    "border": "#E2E0D8",
+    "primary": "#5A4FCF",
+    "accent": "#00A896",
+    "highlight": "#E6A817",
+    "text": "#1E1E2F",
+    "text_muted": "#5A5A72",
+    "danger": "#E63946"
+  },
+  "fonts": {
+    "sans": "'Pelak', 'Vazirmatn', 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "icon": "'Material Symbols Outlined'"
+  },
+  "spacing": {
+    "space_1": "4px",
+    "space_2": "8px",
+    "space_3": "12px",
+    "space_4": "16px",
+    "space_6": "24px",
+    "space_8": "32px"
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "14px"
+  }
+}

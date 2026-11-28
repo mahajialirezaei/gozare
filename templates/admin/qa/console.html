@@ -31,37 +31,39 @@
 </form>
 
 {% if answer_result %}
-<hr>
-<h2>{% trans "Answer" %}</h2>
-<pre style="white-space: pre-wrap;">{{ answer_result.answer.text }}</pre>
-{% if answer_result.answer.found_in_documents and answer_result.answer.citations %}
-  <h3>{% trans "Citations" %}</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>{% trans "Document" %}</th>
-        <th>{% trans "Chunk" %} #</th>
-        <th>{% trans "Score" %}</th>
-        <th>{% trans "Excerpt" %}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for citation in answer_result.answer.citations %}
-      <tr>
-        <td>{{ citation.document_title }}</td>
-        <td>{{ citation.chunk_index }}</td>
-        <td>{{ citation.score }}</td>
-        <td>{{ citation.excerpt }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-{% endif %}
-<p><small>{% trans "Latency" %}: {{ answer_result.latency_ms }} ms</small></p>
+<div class="gz-console-panel">
+  <h2>{% trans "Answer" %}</h2>
+  <div class="gz-console-answer">{{ answer_result.answer.text }}</div>
+  {% if answer_result.answer.found_in_documents and answer_result.answer.citations %}
+    <h3>{% trans "Citations" %}</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>{% trans "Document" %}</th>
+          <th>{% trans "Chunk" %} #</th>
+          <th>{% trans "Score" %}</th>
+          <th>{% trans "Excerpt" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for citation in answer_result.answer.citations %}
+        <tr>
+          <td>{{ citation.document_title }}</td>
+          <td class="gz-mono">{{ citation.chunk_index }}</td>
+          <td class="gz-mono">{{ citation.score }}</td>
+          <td>{{ citation.excerpt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+  <p><small>{% trans "Latency" %}: <span class="gz-mono">{{ answer_result.latency_ms }} ms</span></small></p>
+</div>
 {% endif %}
 
 {% if console_error %}
-<hr>
-<p><strong>{% trans "Error" %}:</strong> {{ console_error }}</p>
+<div class="gz-console-panel gz-console-error">
+  <p><strong>{% trans "Error" %}:</strong> {{ console_error }}</p>
+</div>
 {% endif %}
 {% endblock %}

@@ -1,0 +1,275 @@
+/* Gozare (گزاره) Design Contract CSS — Self-hosted fonts, logical RTL/LTR layout, 4/8px scale */
+
+@font-face {
+  font-family: 'Pelak';
+  src: url('../../fonts/Pelak-light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pelak';
+  src: url('../../fonts/Pelak-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pelak';
+  src: url('../../fonts/Pelak-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pelak';
+  src: url('../../fonts/Pelak-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pelak';
+  src: url('../../fonts/Pelak-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pelak';
+  src: url('../../fonts/Pelak-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pelak';
+  src: url('../../fonts/Pelak-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('../../fonts/material-symbols-outlined.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.material-symbols-outlined {
+  font-family: var(--gz-font-icon);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Override Django Admin surface & palette variables dynamically from themes/*.json */
+:root {
+  --body-bg: var(--gz-base);
+  --body-fg: var(--gz-text);
+  --body-quiet-color: var(--gz-text-muted);
+  --body-loud-color: var(--gz-text);
+  --header-bg: var(--gz-surface);
+  --header-color: var(--gz-text);
+  --header-branding-color: var(--gz-text);
+  --header-link-color: var(--gz-accent);
+  --breadcrumbs-bg: var(--gz-surface-alt);
+  --breadcrumbs-fg: var(--gz-text-muted);
+  --breadcrumbs-link-fg: var(--gz-primary);
+  --link-fg: var(--gz-primary);
+  --link-hover-color: var(--gz-accent);
+  --link-selected-fg: var(--gz-accent);
+  --hairline-color: var(--gz-border);
+  --border-color: var(--gz-border);
+  --darkened-bg: var(--gz-surface-alt);
+  --selected-bg: var(--gz-surface-alt);
+  --selected-row: var(--gz-surface-alt);
+  --button-bg: var(--gz-primary);
+  --button-fg: var(--gz-text);
+  --default-button-bg: var(--gz-primary);
+  --default-button-hover-bg: var(--gz-accent);
+  --delete-button-bg: var(--gz-danger);
+  --message-success-bg: var(--gz-surface-alt);
+  --message-warning-bg: var(--gz-surface-alt);
+  --message-error-bg: var(--gz-surface-alt);
+  --font-family-primary: var(--gz-font-sans);
+  --font-family-monospace: var(--gz-font-mono);
+}
+
+html,
+body {
+  background-color: var(--gz-base);
+  color: var(--gz-text);
+  font-family: var(--gz-font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+code,
+pre,
+.gz-mono {
+  font-family: var(--gz-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+#header {
+  background-color: var(--gz-surface);
+  border-bottom: 1px solid var(--gz-border);
+  padding: var(--gz-space-3) var(--gz-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gz-space-3);
+}
+
+.gz-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gz-space-2);
+  color: var(--gz-text);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.gz-brand-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+#user-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gz-space-2);
+  margin: 0;
+}
+
+.gz-switcher-form {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gz-space-1);
+}
+
+.gz-switcher-select,
+.gz-switcher-btn {
+  background-color: var(--gz-surface-alt);
+  color: var(--gz-text);
+  border: 1px solid var(--gz-border);
+  border-radius: var(--gz-radius-sm);
+  padding: var(--gz-space-1) var(--gz-space-2);
+  font-family: var(--gz-font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.gz-switcher-select:focus-visible,
+.gz-switcher-btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gz-primary);
+  outline-offset: 2px;
+}
+
+/* Hairline dividers instead of heavy card soup */
+.module,
+.inline-group,
+.results {
+  background-color: var(--gz-surface);
+  border: 1px solid var(--gz-border);
+  border-radius: var(--gz-radius-md);
+  box-shadow: none;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--gz-space-2) var(--gz-space-3);
+  border-bottom: 1px solid var(--gz-border);
+  text-align: start;
+}
+
+/* Q&A Console styling */
+.gz-console-panel {
+  background-color: var(--gz-surface);
+  border: 1px solid var(--gz-border);
+  border-radius: var(--gz-radius-md);
+  padding: var(--gz-space-4);
+  margin-block-start: var(--gz-space-4);
+}
+
+.gz-console-answer {
+  background-color: var(--gz-surface-alt);
+  border-inline-start: 3px solid var(--gz-accent);
+  border-radius: var(--gz-radius-sm);
+  padding: var(--gz-space-4);
+  white-space: pre-wrap;
+}
+
+.gz-console-error {
+  border-inline-start: 3px solid var(--gz-danger);
+  padding-inline-start: var(--gz-space-3);
+  color: var(--gz-danger);
+}
+
+/* Mobile 375px responsiveness */
+@media (max-width: 640px) {
+  #header {
+    padding: var(--gz-space-2) var(--gz-space-3);
+  }
+  #content {
+    padding: var(--gz-space-3);
+  }
+  textarea,
+  input[type='text'],
+  select {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

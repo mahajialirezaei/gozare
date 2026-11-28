@@ -8,7 +8,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
 
-from core.views import SetLanguagePreferenceView
+from core.views import SetLanguagePreferenceView, SetThemePreferenceView
 from documents.views import DocumentViewSet
 
 
@@ -40,6 +40,11 @@ urlpatterns = [
         "admin-preferences/language/",
         SetLanguagePreferenceView.as_view(),
         name="admin-set-language",
+    ),
+    path(
+        "admin-preferences/theme/",
+        SetThemePreferenceView.as_view(),
+        name="admin-set-theme",
     ),
     path("api/", include(router.urls)),
     path("api/", include("qa.urls")),

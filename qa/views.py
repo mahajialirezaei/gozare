@@ -129,3 +129,23 @@ class LanguagesAPIView(APIView):
         from core.config_loader import load_languages_config
 
         return Response(load_languages_config(), status=status.HTTP_200_OK)
+
+
+@extend_schema(tags=["themes"])
+class ThemesAPIView(APIView):
+    """Return available Day/Night theme definitions loaded from themes/*.json."""
+
+    @extend_schema(responses={200: dict})
+    def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        from django.conf import settings as dj_settings
+
+        from core.config_loader import load_themes
+
+        themes = load_themes()
+        return Response(
+            {
+                "default": str(getattr(dj_settings, "GOZARE_DEFAULT_THEME", "night")),
+                "themes": list(themes.values()),
+            },
+            status=status.HTTP_200_OK,
+        )

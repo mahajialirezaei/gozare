@@ -1,0 +1,36 @@
+{
+  "id": "night",
+  "name": "Arcane Archive",
+  "native_name": "بایگانی شبانه",
+  "mode": "dark",
+  "colors": {
+    "base": "#0B1026",
+    "surface": "#151A35",
+    "surface_alt": "#10293A",
+    "border": "#2D375E",
+    "primary": "#6C5CE7",
+    "accent": "#00D9C0",
+    "highlight": "#F4B942",
+    "text": "#F5F3FF",
+    "text_muted": "#94A3B8",
+    "danger": "#FF6B6B"
+  },
+  "fonts": {
+    "sans": "'Pelak', 'Vazirmatn', 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "icon": "'Material Symbols Outlined'"
+  },
+  "spacing": {
+    "space_1": "4px",
+    "space_2": "8px",
+    "space_3": "12px",
+    "space_4": "16px",
+    "space_6": "24px",
+    "space_8": "32px"
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "14px"
+  }
+}
