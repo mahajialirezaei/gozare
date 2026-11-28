@@ -149,3 +149,34 @@ class ThemesAPIView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+@extend_schema(tags=["health"])
+class HealthAPIView(APIView):
+    """Verify database connectivity and report active ServiceRegistry keys."""
+
+    @extend_schema(responses={200: dict, 503: dict})
+    def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        from django.conf import settings as dj_settings
+        from django.db import connection
+
+        from core.registry import build_registry_from_settings
+
+        try:
+            connection.ensure_connection()
+            db_ok = True
+        except Exception:
+            db_ok = False
+
+        payload = {
+            "status": "ok" if db_ok else "degraded",
+            "version": "1.0.0",
+            "db": "ok" if db_ok else "error",
+            "services": {
+                "llm_provider": str(getattr(dj_settings, "GOZARE_ACTIVE_LLM_PROVIDER", "")),
+                "retriever": str(getattr(dj_settings, "GOZARE_ACTIVE_RETRIEVER", "")),
+                "parsers": build_registry_from_settings("parsers").list_keys(),
+            },
+        }
+        code = status.HTTP_200_OK if db_ok else status.HTTP_503_SERVICE_UNAVAILABLE
+        return Response(payload, status=code)

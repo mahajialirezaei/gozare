@@ -171,14 +171,14 @@
 
 > **NOTE**: Write these tests FIRST and confirm they FAIL before wiring health/schema/seed/Docker artifacts.
 
-- [ ] T056 [P] [US5] Write failing contract tests for `GET /api/health/` (200 healthy, 503 degraded DB), `GET /api/schema/` OpenAPI validity, and registering custom mock `BaseLLMProvider`, `BaseDocumentParser`, and `BaseRetriever` implementations via `ServiceRegistry` in `tests/contract/test_service_extensibility_and_health.py`
-- [ ] T057 [P] [US5] Write failing integration test for `python manage.py seed_sample_data` verifying idempotent ingestion of sample Persian and English `.docx` files in `tests/integration/test_seed_command.py`
+- [X] T056 [P] [US5] Write failing contract tests for `GET /api/health/` (200 healthy, 503 degraded DB), `GET /api/schema/` OpenAPI validity, and registering custom mock `BaseLLMProvider`, `BaseDocumentParser`, and `BaseRetriever` implementations via `ServiceRegistry` in `tests/contract/test_service_extensibility_and_health.py`
+- [X] T057 [P] [US5] Write failing integration test for `python manage.py seed_sample_data` verifying idempotent ingestion of sample Persian and English `.docx` files in `tests/integration/test_seed_command.py`
 
 ### Implementation for User Story 5
 
-- [ ] T058 [US5] Implement `HealthAPIView` (`GET /api/health/` verifying DB connectivity and active registry keys) in `qa/views.py` and mount `SpectacularAPIView`, `SpectacularSwaggerView`, and `SpectacularRedocView` (`/api/schema/`, `/api/docs/`, `/api/redoc/`) in `gozare/urls.py`
-- [ ] T059 [P] [US5] Create reproducible Persian (`sample_data/sample_fa.docx`) and English (`sample_data/sample_en.docx`) `.docx` test documents with sample queries in `sample_data/README.md` and implement `core/management/commands/seed_sample_data.py`
-- [ ] T060 [P] [US5] Create production-ready `Dockerfile` (Python 3.12-slim, `gettext`, non-root user, `collectstatic` & `compilemessages`), `entrypoint.sh` (wait for Postgres, `migrate`, `compilemessages`, `collectstatic`), and `docker-compose.yml` (`postgres:16-alpine` with `pg_isready` healthcheck + `web` service + persistent volumes)
+- [X] T058 [US5] Implement `HealthAPIView` (`GET /api/health/` verifying DB connectivity and active registry keys) in `qa/views.py` and mount `SpectacularAPIView`, `SpectacularSwaggerView`, and `SpectacularRedocView` (`/api/schema/`, `/api/docs/`, `/api/redoc/`) in `gozare/urls.py`
+- [X] T059 [P] [US5] Create reproducible Persian (`sample_data/sample_fa.docx`) and English (`sample_data/sample_en.docx`) `.docx` test documents with sample queries in `sample_data/README.md` and implement `core/management/commands/seed_sample_data.py`
+- [X] T060 [P] [US5] Create production-ready `Dockerfile` (Python 3.12-slim, `gettext`, non-root user, `collectstatic` & `compilemessages`), `entrypoint.sh` (wait for Postgres, `migrate`, `compilemessages`, `collectstatic`), and `docker-compose.yml` (`postgres:16-alpine` with `pg_isready` healthcheck + `web` service + persistent volumes)
 
 **Checkpoint**: Full PostgreSQL + Django + LangChain stack builds and runs cleanly via one command with verified OpenAPI docs, health checks, and sample fixtures.
 
