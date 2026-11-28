@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Gozare Admin') }}{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">{% trans "Gozare (گزاره)" %}</a>
+</div>
+{% endblock %}
+
+{% block userlinks %}
+<form method="post" action="{% url 'admin-set-language' %}" style="display:inline-flex;align-items:center;gap:4px;margin-inline-end:8px;">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <label for="gozare-lang-select" class="visually-hidden">{% trans "Language" %}</label>
+  <select id="gozare-lang-select" name="language" onchange="this.form.submit()">
+    <option value="fa"{% if LANGUAGE_CODE == "fa" %} selected{% endif %}>فارسی</option>
+    <option value="en"{% if LANGUAGE_CODE == "en" %} selected{% endif %}>English</option>
+  </select>
+</form>
+{{ block.super }}
+{% endblock %}

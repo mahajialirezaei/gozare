@@ -1,0 +1,67 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Q&A Console" %} | {{ site_title }}{% endblock %}
+
+{% block content %}
+<h1>{% trans "Interactive Q&A Console" %}</h1>
+<p>{% trans "Submit a question and receive a grounded answer from indexed documents." %}</p>
+
+<form method="post">
+  {% csrf_token %}
+  <div>
+    <label for="id_question">{% trans "Question" %}:</label><br>
+    <textarea name="question" id="id_question" rows="3" cols="80" required>{{ form_question }}</textarea>
+  </div>
+  <div>
+    <label for="id_language">{% trans "Language" %}:</label>
+    <select name="language" id="id_language">
+      <option value="auto"{% if form_language == "auto" %} selected{% endif %}>{% trans "Auto-detect" %}</option>
+      <option value="fa"{% if form_language == "fa" %} selected{% endif %}>{% trans "Persian (فارسی)" %}</option>
+      <option value="en"{% if form_language == "en" %} selected{% endif %}>{% trans "English" %}</option>
+    </select>
+  </div>
+  <div>
+    <label for="id_top_k">{% trans "Top-K passages" %}:</label>
+    <input type="number" name="top_k" id="id_top_k" value="{{ form_top_k|default:5 }}" min="1" max="20">
+  </div>
+  <div>
+    <input type="submit" value="{% trans "Ask" %}">
+  </div>
+</form>
+
+{% if answer_result %}
+<hr>
+<h2>{% trans "Answer" %}</h2>
+<pre style="white-space: pre-wrap;">{{ answer_result.answer.text }}</pre>
+{% if answer_result.answer.found_in_documents and answer_result.answer.citations %}
+  <h3>{% trans "Citations" %}</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>{% trans "Document" %}</th>
+        <th>{% trans "Chunk" %} #</th>
+        <th>{% trans "Score" %}</th>
+        <th>{% trans "Excerpt" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for citation in answer_result.answer.citations %}
+      <tr>
+        <td>{{ citation.document_title }}</td>
+        <td>{{ citation.chunk_index }}</td>
+        <td>{{ citation.score }}</td>
+        <td>{{ citation.excerpt }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+<p><small>{% trans "Latency" %}: {{ answer_result.latency_ms }} ms</small></p>
+{% endif %}
+
+{% if console_error %}
+<hr>
+<p><strong>{% trans "Error" %}:</strong> {{ console_error }}</p>
+{% endif %}
+{% endblock %}

@@ -90,24 +90,24 @@
 
 > **NOTE**: Write these tests FIRST and confirm they FAIL before writing models/retrievers/LLM/views.
 
-- [ ] T030 [P] [US2] Write failing unit tests for `HybridRetriever` (Persian/English normalization, BM25 + TF-IDF scoring, optional `BaseEmbeddingProvider` blending, metadata filtering by `document_ids`/`language`/`metadata`, and reranking diversity) in `tests/unit/test_hybrid_retriever.py`
-- [ ] T031 [P] [US2] Write failing unit tests for `OpenRouterLLMProvider`, externalized `ChatPromptTemplate` loader, grounded citation extraction, and empty-context "not found" short-circuit in `tests/unit/test_llm_and_rag.py`
-- [ ] T032 [P] [US2] Write failing API contract tests for `POST /api/ask/`, `GET /api/questions/`, `GET /api/history/` (pagination, status filters, citation schema, localized 400 validation errors, 503 LLM error logging) in `tests/contract/test_qa_api.py`
-- [ ] T033 [P] [US2] Write failing integration tests covering end-to-end DOCX ingestion -> `POST /api/ask/` -> `Question`/`Answer`/`QueryLog` persistence and read-only Admin history views in `tests/integration/test_rag_e2e.py`
+- [X] T030 [P] [US2] Write failing unit tests for `HybridRetriever` (Persian/English normalization, BM25 + TF-IDF scoring, optional `BaseEmbeddingProvider` blending, metadata filtering by `document_ids`/`language`/`metadata`, and reranking diversity) in `tests/unit/test_hybrid_retriever.py`
+- [X] T031 [P] [US2] Write failing unit tests for `OpenRouterLLMProvider`, externalized `ChatPromptTemplate` loader, grounded citation extraction, and empty-context "not found" short-circuit in `tests/unit/test_llm_and_rag.py`
+- [X] T032 [P] [US2] Write failing API contract tests for `POST /api/ask/`, `GET /api/questions/`, `GET /api/history/` (pagination, status filters, citation schema, localized 400 validation errors, 503 LLM error logging) in `tests/contract/test_qa_api.py`
+- [X] T033 [P] [US2] Write failing integration tests covering end-to-end DOCX ingestion -> `POST /api/ask/` -> `Question`/`Answer`/`QueryLog` persistence and read-only Admin history views in `tests/integration/test_rag_e2e.py`
 
 ### Implementation for User Story 2
 
-- [ ] T034 [P] [US2] Create `Question` (`id` UUID PK, `text` TextField, `language` CharField max_length=8 default='auto' db_index=True, `filters` JSONField, `top_k` PositiveSmallIntegerField default=5, `submitted_by` FK SET_NULL nullable, `created_at` db_index=True), `Answer` (`id` UUID PK, `question` OneToOneField CASCADE, `text` TextField, `found_in_documents` BooleanField default=True db_index=True, `citations` JSONField, `llm_provider` max_length=64, `model_name` max_length=128, `retriever_name` max_length=64, `created_at` db_index=True), and `QueryLog` (`id` UUID PK, `question` FK CASCADE, `answer` FK SET_NULL nullable, `status` choices=['success','not_found','error'] db_index=True, `retriever_name` max_length=64, `llm_provider` max_length=64, `retrieved_chunk_ids` JSONField, `retrieval_scores` JSONField, `latency_ms` PositiveIntegerField, `error_message` TextField, `created_at` db_index=True) models in `qa/models.py` and generate migrations in `qa/migrations/0001_initial.py`
-- [ ] T035 [P] [US2] Define `BaseRetriever`, `BaseEmbeddingProvider`, and `RetrievedChunk` contracts in `qa/retrieval/base.py`
-- [ ] T036 [P] [US2] Implement score fusion, exact-match boost, and per-document diversity reranker in `qa/retrieval/reranker.py`
-- [ ] T037 [US2] Implement `HybridRetriever` (metadata pre-filtering on `DocumentChunk`, BM25 via `rank-bm25`, TF-IDF via `scikit-learn`, optional `BaseEmbeddingProvider` similarity, rerank delegation) in `qa/retrieval/hybrid.py` (depends on T035, T036)
-- [ ] T038 [P] [US2] Define `BaseLLMProvider` contract in `qa/llm/base.py`
-- [ ] T039 [P] [US2] Implement `OpenRouterLLMProvider` using `langchain_openai.ChatOpenAI` with `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `OPENROUTER_MODEL`, and request timeouts from env/`config/rag.json` in `qa/llm/openrouter.py`
-- [ ] T040 [P] [US2] Implement externalized `ChatPromptTemplate` loader reading `config/prompts.json` and formatting numbered context blocks `[C1]..[Cn]` in `qa/services/prompts.py`
-- [ ] T041 [US2] Implement `QuestionAnsweringService` orchestrating question persistence, `ServiceRegistry` retriever & LLM resolution, LangChain execution, citation construction, localized not-found handling, and `QueryLog` timing/error recording in `qa/services/rag.py` (depends on T034–T040)
-- [ ] T042 [US2] Implement DRF serializers (`AskRequestSerializer`, `CitationSerializer`, `QuestionSerializer`, `AnswerSerializer`, `HistorySerializer`) validating `top_k` bounds and filter UUIDs in `qa/serializers.py`
-- [ ] T043 [US2] Implement `AskAPIView`, `QuestionListView`, and `HistoryListView` in `qa/views.py` and wire `/api/ask/`, `/api/questions/`, `/api/history/` in `gozare/urls.py`
-- [ ] T044 [US2] Implement `QuestionAdmin`, read-only `AnswerAdmin` (formatted citations table), `QueryLogAdmin` (read-only telemetry), and an interactive in-Admin Q&A console view (`templates/admin/qa_console.html`) using `DESIGN.md` CSS custom properties, logical RTL/LTR spacing, and zero emojis or hardcoded colors in `qa/admin.py`
+- [X] T034 [P] [US2] Create `Question` (`id` UUID PK, `text` TextField, `language` CharField max_length=8 default='auto' db_index=True, `filters` JSONField, `top_k` PositiveSmallIntegerField default=5, `submitted_by` FK SET_NULL nullable, `created_at` db_index=True), `Answer` (`id` UUID PK, `question` OneToOneField CASCADE, `text` TextField, `found_in_documents` BooleanField default=True db_index=True, `citations` JSONField, `llm_provider` max_length=64, `model_name` max_length=128, `retriever_name` max_length=64, `created_at` db_index=True), and `QueryLog` (`id` UUID PK, `question` FK CASCADE, `answer` FK SET_NULL nullable, `status` choices=['success','not_found','error'] db_index=True, `retriever_name` max_length=64, `llm_provider` max_length=64, `retrieved_chunk_ids` JSONField, `retrieval_scores` JSONField, `latency_ms` PositiveIntegerField, `error_message` TextField, `created_at` db_index=True) models in `qa/models.py` and generate migrations in `qa/migrations/0001_initial.py`
+- [X] T035 [P] [US2] Define `BaseRetriever`, `BaseEmbeddingProvider`, and `RetrievedChunk` contracts in `qa/retrieval/base.py`
+- [X] T036 [P] [US2] Implement score fusion, exact-match boost, and per-document diversity reranker in `qa/retrieval/reranker.py`
+- [X] T037 [US2] Implement `HybridRetriever` (metadata pre-filtering on `DocumentChunk`, BM25 via `rank-bm25`, TF-IDF via `scikit-learn`, optional `BaseEmbeddingProvider` similarity, rerank delegation) in `qa/retrieval/hybrid.py` (depends on T035, T036)
+- [X] T038 [P] [US2] Define `BaseLLMProvider` contract in `qa/llm/base.py`
+- [X] T039 [P] [US2] Implement `OpenRouterLLMProvider` using `langchain_openai.ChatOpenAI` with `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `OPENROUTER_MODEL`, and request timeouts from env/`config/rag.json` in `qa/llm/openrouter.py`
+- [X] T040 [P] [US2] Implement externalized `ChatPromptTemplate` loader reading `config/prompts.json` and formatting numbered context blocks `[C1]..[Cn]` in `qa/services/prompts.py`
+- [X] T041 [US2] Implement `QuestionAnsweringService` orchestrating question persistence, `ServiceRegistry` retriever & LLM resolution, LangChain execution, citation construction, localized not-found handling, and `QueryLog` timing/error recording in `qa/services/rag.py` (depends on T034–T040)
+- [X] T042 [US2] Implement DRF serializers (`AskRequestSerializer`, `CitationSerializer`, `QuestionSerializer`, `AnswerSerializer`, `HistorySerializer`) validating `top_k` bounds and filter UUIDs in `qa/serializers.py`
+- [X] T043 [US2] Implement `AskAPIView`, `QuestionListView`, and `HistoryListView` in `qa/views.py` and wire `/api/ask/`, `/api/questions/`, `/api/history/` in `gozare/urls.py`
+- [X] T044 [US2] Implement `QuestionAdmin`, read-only `AnswerAdmin` (formatted citations table), `QueryLogAdmin` (read-only telemetry), and an interactive in-Admin Q&A console view (`templates/admin/qa_console.html`) using `DESIGN.md` CSS custom properties, logical RTL/LTR spacing, and zero emojis or hardcoded colors in `qa/admin.py`
 
 **Checkpoint**: User Stories 1 and 2 pass all tests independently — complete end-to-end RAG Q&A system is functional.
 
@@ -123,14 +123,14 @@
 
 > **NOTE**: Write these tests FIRST and confirm they FAIL before building middleware/catalogs/views.
 
-- [ ] T045 [P] [US3] Write failing unit tests checking that `locale/fa/LC_MESSAGES/django.po` and `locale/en/LC_MESSAGES/django.po` compile cleanly and contain translations for all core UI/error strings in `tests/unit/test_i18n_catalogs.py`
-- [ ] T046 [P] [US3] Write failing integration tests verifying Admin header language switcher (`POST /admin-preferences/language/`), session persistence, RTL/LTR attributes, `GET /api/languages/`, and localized DRF `Accept-Language: fa` error envelopes in `tests/integration/test_language_switcher.py`
+- [X] T045 [P] [US3] Write failing unit tests checking that `locale/fa/LC_MESSAGES/django.po` and `locale/en/LC_MESSAGES/django.po` compile cleanly and contain translations for all core UI/error strings in `tests/unit/test_i18n_catalogs.py`
+- [X] T046 [P] [US3] Write failing integration tests verifying Admin header language switcher (`POST /admin-preferences/language/`), session persistence, RTL/LTR attributes, `GET /api/languages/`, and localized DRF `Accept-Language: fa` error envelopes in `tests/integration/test_language_switcher.py`
 
 ### Implementation for User Story 3
 
-- [ ] T047 [US3] Implement language activation and session/cookie persistence middleware reading valid codes from `config/languages.json` in `core/middleware.py`
-- [ ] T048 [P] [US3] Implement `SetLanguagePreferenceView` (`/admin-preferences/language/`) for safe redirects in `core/views.py` and `LanguagesAPIView` (`GET /api/languages/`) in `qa/views.py`
-- [ ] T049 [US3] Author complete Persian (`locale/fa/LC_MESSAGES/django.po`) and English (`locale/en/LC_MESSAGES/django.po`) translation catalogs covering all `core`, `documents`, `qa`, Admin templates, and validation errors, and audit all `.py`/`.html` files to eliminate any unwrapped user-facing literal strings
+- [X] T047 [US3] Implement language activation and session/cookie persistence middleware reading valid codes from `config/languages.json` in `core/middleware.py`
+- [X] T048 [P] [US3] Implement `SetLanguagePreferenceView` (`/admin-preferences/language/`) for safe redirects in `core/views.py` and `LanguagesAPIView` (`GET /api/languages/`) in `qa/views.py`
+- [X] T049 [US3] Author complete Persian (`locale/fa/LC_MESSAGES/django.po`) and English (`locale/en/LC_MESSAGES/django.po`) translation catalogs covering all `core`, `documents`, `qa`, Admin templates, and validation errors, and audit all `.py`/`.html` files to eliminate any unwrapped user-facing literal strings
 
 **Checkpoint**: Bilingual `fa` (RTL) and `en` (LTR) UI and API errors pass all tests cleanly.
 

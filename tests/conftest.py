@@ -13,6 +13,25 @@ from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from rest_framework.test import APIClient
 
 
+@pytest.fixture(scope="session", autouse=True)
+def ensure_compiled_locales() -> None:
+    """Compile .po -> .mo catalogs if missing so i18n tests pass in any execution order."""
+    from pathlib import Path
+
+    from django.conf import settings as dj_settings
+
+    from tests.unit.test_i18n_catalogs import _compile_po_to_mo_python
+
+    base_dir = Path(dj_settings.BASE_DIR)
+    for lang in ("fa", "en"):
+        po_path = base_dir / "locale" / lang / "LC_MESSAGES" / "django.po"
+        mo_path = po_path.with_suffix(".mo")
+        if po_path.is_file() and (
+            not mo_path.is_file() or po_path.stat().st_mtime > mo_path.stat().st_mtime
+        ):
+            _compile_po_to_mo_python(po_path, mo_path)
+
+
 @pytest.fixture(autouse=True)
 def isolated_media_root(settings: Any, tmp_path_factory: pytest.TempPathFactory) -> Any:
     """Redirect MEDIA_ROOT to an isolated temporary directory during tests."""

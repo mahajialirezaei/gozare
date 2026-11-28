@@ -1,0 +1,189 @@
+# Persian (fa) translation catalog for Gozare (گزاره).
+msgid ""
+msgstr ""
+"Project-Id-Version: Gozare 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 09:00+0330\n"
+"PO-Revision-Date: 2026-11-28 09:00+0330\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Validation failed. Please check the submitted fields."
+msgstr "اعتبارسنجی ناموفق بود. لطفاً فیلدهای ارسالی را بررسی کنید."
+
+msgid "Authentication credentials were missing or invalid."
+msgstr "اطلاعات احراز هویت ارسال نشده یا نامعتبر است."
+
+msgid "You do not have permission to perform this action."
+msgstr "شما مجوز انجام این عملیات را ندارید."
+
+msgid "The requested resource was not found."
+msgstr "منبع درخواستی یافت نشد."
+
+msgid "This HTTP method is not allowed for this endpoint."
+msgstr "این متد HTTP برای این مسیر مجاز نیست."
+
+msgid "Too many requests. Please try again shortly."
+msgstr "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید."
+
+msgid "Upstream language model service is temporarily unavailable."
+msgstr "سرویس مدل زبانی موقتاً در دسترس نیست."
+
+msgid "An error occurred while processing the request."
+msgstr "هنگام پردازش درخواست خطایی رخ داد."
+
+msgid "ID"
+msgstr "شناسه"
+
+msgid "Document"
+msgstr "سند"
+
+msgid "Documents"
+msgstr "اسناد"
+
+msgid "Chunk"
+msgstr "قطعه"
+
+msgid "Score"
+msgstr "امتیاز"
+
+msgid "Excerpt"
+msgstr "بریده متن"
+
+msgid "Question"
+msgstr "پرسش"
+
+msgid "Questions"
+msgstr "پرسش‌ها"
+
+msgid "Question text"
+msgstr "متن پرسش"
+
+msgid "User or administrator question in Persian or English."
+msgstr "پرسش کاربر یا مدیر به زبان فارسی یا انگلیسی."
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Requested or auto-detected response language (fa, en, auto)."
+msgstr "زبان درخواستی یا تشخیص‌داده‌شده پاسخ (fa، en، auto)."
+
+msgid "Retrieval filters"
+msgstr "فیلترهای بازیابی"
+
+msgid "Optional filters limiting candidate documents or metadata."
+msgstr "فیلترهای اختیاری برای محدود کردن اسناد یا فراداده‌ها."
+
+msgid "Top-K"
+msgstr "تعداد قطعات برتر"
+
+msgid "Maximum number of retrieved passages passed to the LLM."
+msgstr "حداکثر تعداد قطعات بازیابی‌شده برای ارسال به مدل زبانی."
+
+msgid "Submitted by"
+msgstr "ارسال‌شده توسط"
+
+msgid "Created at"
+msgstr "تاریخ ایجاد"
+
+msgid "Answer"
+msgstr "پاسخ"
+
+msgid "Answers"
+msgstr "پاسخ‌ها"
+
+msgid "Answer text"
+msgstr "متن پاسخ"
+
+msgid "Grounded answer or localized not-found response."
+msgstr "پاسخ مستند یا پیام بومی‌سازی‌شده عدم یافتن پاسخ."
+
+msgid "Found in documents"
+msgstr "یافت‌شده در اسناد"
+
+msgid "Indicates whether retrieved passages contained enough evidence."
+msgstr "نشان می‌دهد آیا قطعات بازیابی‌شده شواهد کافی داشته‌اند یا خیر."
+
+msgid "Citations"
+msgstr "ارجاعات"
+
+msgid "Ordered list of supporting document/chunk references."
+msgstr "فهرست مرتب‌شده ارجاعات به اسناد و قطعات پشتیبان."
+
+msgid "LLM provider"
+msgstr "ارائه‌دهنده مدل زبانی"
+
+msgid "Model name"
+msgstr "نام مدل"
+
+msgid "Retriever name"
+msgstr "نام بازیاب"
+
+msgid "Query Log"
+msgstr "گزارش پرس‌وجو"
+
+msgid "Query Logs"
+msgstr "گزارش‌های پرس‌وجو"
+
+msgid "Success"
+msgstr "موفق"
+
+msgid "Not Found"
+msgstr "یافت نشد"
+
+msgid "Error"
+msgstr "خطا"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Retrieved chunk IDs"
+msgstr "شناسه‌های قطعات بازیابی‌شده"
+
+msgid "Retrieval scores"
+msgstr "امتیازهای بازیابی"
+
+msgid "Latency (ms)"
+msgstr "تاخیر (میلی‌ثانیه)"
+
+msgid "Error message"
+msgstr "پیام خطا"
+
+msgid "Q&A Console"
+msgstr "کنسول پرسش و پاسخ"
+
+msgid "Interactive Q&A Console"
+msgstr "کنسول تعاملی پرسش و پاسخ"
+
+msgid "Submit a question and receive a grounded answer from indexed documents."
+msgstr "پرسش خود را ثبت کنید و پاسخ مستند بر اساس اسناد نمایه‌شده دریافت نمایید."
+
+msgid "Auto-detect"
+msgstr "تشخیص خودکار"
+
+msgid "Persian (فارسی)"
+msgstr "فارسی"
+
+msgid "English"
+msgstr "انگلیسی"
+
+msgid "Top-K passages"
+msgstr "تعداد قطعات برتر"
+
+msgid "Ask"
+msgstr "پرسش"
+
+msgid "Latency"
+msgstr "زمان پاسخ"
+
+msgid "Gozare (گزاره)"
+msgstr "گزاره (Gozare)"
+
+msgid "Gozare Admin"
+msgstr "پنل مدیریت گزاره"
+
+msgid "OPENROUTER_API_KEY is not configured. Set it in .env to run LLM inference."
+msgstr "کلید OPENROUTER_API_KEY تنظیم نشده است. برای اجرای استنتاج آن را در .env تنظیم کنید."

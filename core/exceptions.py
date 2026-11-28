@@ -31,11 +31,34 @@ def _resolve_error_code(exc: Exception, status_code: int) -> str:
         return "validation_error"
     if status_code == 404:
         return "not_found"
+    if status_code == 503:
+        return "llm_unavailable"
     return "api_error"
+
+
+def _is_llm_unavailable(exc: Exception) -> bool:
+    """Lazy check for LLMUnavailableError to avoid import-time circular dependency."""
+    try:
+        from qa.llm.base import LLMUnavailableError  # noqa: PLC0415
+
+        return isinstance(exc, LLMUnavailableError)
+    except ImportError:
+        return False
 
 
 def gozare_exception_handler(exc: Exception, context: dict[str, Any]) -> Response | None:
     """Wrap DRF errors in a consistent localized {error: {code, message, details}} envelope."""
+    # Promote LLMUnavailableError to a DRF 503 before passing to default handler
+    if _is_llm_unavailable(exc):
+        from rest_framework.exceptions import APIException  # noqa: PLC0415
+
+        class _LLMServiceUnavailable(APIException):
+            status_code = 503
+            default_code = "llm_unavailable"
+            default_detail = str(exc)
+
+        exc = _LLMServiceUnavailable(str(exc))
+
     response = exception_handler(exc, context)
     if response is None:
         return None
