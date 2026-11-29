@@ -171,8 +171,8 @@ class HealthAPIView(APIView):
         payload = {
             "status": "ok" if db_ok else "degraded",
             "version": "1.0.0",
-            "db": "ok" if db_ok else "error",
-            "services": {
+            "database": "ok" if db_ok else "error",
+            "active_services": {
                 "llm_provider": str(getattr(dj_settings, "GOZARE_ACTIVE_LLM_PROVIDER", "")),
                 "retriever": str(getattr(dj_settings, "GOZARE_ACTIVE_RETRIEVER", "")),
                 "parsers": build_registry_from_settings("parsers").list_keys(),

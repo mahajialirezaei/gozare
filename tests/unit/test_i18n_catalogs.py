@@ -121,3 +121,8 @@ def test_locale_po_files_exist_compile_and_translate_core_strings() -> None:
             translation.gettext("Upstream language model service is temporarily unavailable.")
             != "Upstream language model service is temporarily unavailable."
         )
+        assert translation.gettext("Theme") == "تم"
+
+    with translation.override("en"):
+        assert translation.gettext("Theme") == "Theme"
+

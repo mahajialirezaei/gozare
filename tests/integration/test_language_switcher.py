@@ -68,3 +68,19 @@ def test_admin_language_switcher_persists_session_and_toggles_rtl_ltr(
     html_en = resp_en.content.decode("utf-8")
     assert 'lang="en"' in html_en
     assert 'dir="ltr"' in html_en
+
+
+@pytest.mark.django_db
+def test_api_lang_query_param_switches_content_language(client) -> None:
+    resp_en = client.get("/api/health/?lang=en")
+    assert resp_en.status_code == 200
+    assert resp_en.headers.get("Content-Language") == "en"
+
+    resp_fa = client.get("/api/health/?lang=fa")
+    assert resp_fa.status_code == 200
+    assert resp_fa.headers.get("Content-Language") == "fa"
+
+    # Invalid lang falls back gracefully without error
+    resp_invalid = client.get("/api/health/?lang=xx")
+    assert resp_invalid.status_code == 200
+    assert resp_invalid.headers.get("Content-Language") in {"fa", "en"}

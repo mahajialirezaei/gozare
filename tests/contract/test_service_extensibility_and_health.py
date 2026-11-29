@@ -52,10 +52,10 @@ def test_health_endpoint_healthy_and_degraded_and_openapi_docs(
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["db"] == "ok"
-    assert "services" in body
-    assert body["services"]["retriever"] == "hybrid"
-    assert body["services"]["llm_provider"] == "openrouter"
+    assert body["database"] == "ok"
+    assert "active_services" in body
+    assert body["active_services"]["retriever"] == "hybrid"
+    assert body["active_services"]["llm_provider"] == "openrouter"
 
     # Simulate DB outage -> 503 degraded
     from django.db import connection
@@ -67,7 +67,7 @@ def test_health_endpoint_healthy_and_degraded_and_openapi_docs(
     degraded = api_client.get("/api/health/")
     assert degraded.status_code == 503
     assert degraded.json()["status"] == "degraded"
-    assert degraded.json()["db"] == "error"
+    assert degraded.json()["database"] == "error"
 
     # OpenAPI schema & Swagger UI
     schema_resp = api_client.get("/api/schema/")

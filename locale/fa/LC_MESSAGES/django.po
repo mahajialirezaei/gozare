@@ -505,3 +505,6 @@ msgstr "پرسش و پاسخ"
 msgid "Core"
 msgstr "هسته"
 
+
+msgid "Theme"
+msgstr "تم"
