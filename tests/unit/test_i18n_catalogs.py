@@ -125,4 +125,3 @@ def test_locale_po_files_exist_compile_and_translate_core_strings() -> None:
 
     with translation.override("en"):
         assert translation.gettext("Theme") == "Theme"
-

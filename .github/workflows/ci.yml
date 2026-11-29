@@ -2,9 +2,10 @@ name: Gozare CI/CD
 
 on:
   push:
-    branches: ["main", "master", "001-*"]
+    branches: ["main", "master", "00*-*"]
   pull_request:
     branches: ["main", "master"]
+  workflow_dispatch:
 
 permissions:
   contents: read
