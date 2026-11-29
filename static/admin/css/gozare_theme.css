@@ -97,6 +97,7 @@
   --header-color: var(--gz-text);
   --header-branding-color: var(--gz-text);
   --header-link-color: var(--gz-accent);
+  --accent: var(--gz-text);
   --breadcrumbs-bg: var(--gz-surface-alt);
   --breadcrumbs-fg: var(--gz-text-muted);
   --breadcrumbs-link-fg: var(--gz-primary);

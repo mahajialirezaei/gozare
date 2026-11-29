@@ -162,6 +162,17 @@ SPECTACULAR_SETTINGS = {
     ),
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    # Disambiguate the `language` ChoiceField that appears on both Document and
+    # Question so drf-spectacular does not generate a collision name like
+    # "LanguageC63Enum". Each model gets its own named enum.
+    "ENUM_NAME_OVERRIDES": {
+        "DocumentLanguageEnum": "documents.models.Document.Language",
+        "QuestionLanguageEnum": [
+            ("fa", "fa"),
+            ("en", "en"),
+            ("auto", "auto"),
+        ],
+    },
 }
 
 # Externalized application defaults & pluggable service registries

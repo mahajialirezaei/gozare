@@ -187,3 +187,321 @@ msgstr "پنل مدیریت گزاره"
 
 msgid "OPENROUTER_API_KEY is not configured. Set it in .env to run LLM inference."
 msgstr "کلید OPENROUTER_API_KEY تنظیم نشده است. برای اجرای استنتاج آن را در .env تنظیم کنید."
+
+# ---------------------------------------------------------------------------
+# Document model — verbose_name / help_text
+# ---------------------------------------------------------------------------
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Human-readable title identifying this document."
+msgstr "عنوان خوانا که این سند را شناسایی می‌کند."
+
+msgid "Source type"
+msgstr "نوع منبع"
+
+msgid "Origin format of the document (DOCX file or plain text)."
+msgstr "قالب اصلی سند (فایل DOCX یا متن ساده)."
+
+msgid "Source file"
+msgstr "فایل منبع"
+
+msgid "Optional uploaded .docx or .txt file."
+msgstr "فایل .docx یا .txt بارگذاری‌شده (اختیاری)."
+
+msgid "Full text"
+msgstr "متن کامل"
+
+msgid "Complete extracted or authored document text preserved verbatim."
+msgstr "متن کامل استخراج‌شده یا تألیف‌شده سند به همان شکل اصلی."
+
+msgid "Primary language of the document (fa, en, or auto-detected)."
+msgstr "زبان اصلی سند (fa، en، یا تشخیص خودکار)."
+
+msgid "Metadata"
+msgstr "فراداده"
+
+msgid "Structured JSON tags such as category, department, or author."
+msgstr "برچسب‌های JSON ساختاریافته مانند دسته‌بندی، بخش، یا نویسنده."
+
+msgid "Ingestion status"
+msgstr "وضعیت نمایه‌سازی"
+
+msgid "Current parsing and chunking status."
+msgstr "وضعیت جاری تجزیه و قطعه‌بندی."
+
+msgid "Ingestion error"
+msgstr "خطای نمایه‌سازی"
+
+msgid "Diagnostic error message recorded if ingestion failed."
+msgstr "پیام خطای تشخیصی ثبت‌شده در صورت شکست نمایه‌سازی."
+
+msgid "Chunk count"
+msgstr "تعداد قطعات"
+
+msgid "Total number of indexed passages derived from this document."
+msgstr "مجموع قطعات نمایه‌شده استخراج‌شده از این سند."
+
+msgid "Checksum"
+msgstr "جمع‌کنترل"
+
+msgid "SHA-256 hash of full_text used to track content revisions."
+msgstr "هش SHA-256 متن کامل برای پیگیری بازنگری‌های محتوا."
+
+msgid "Updated at"
+msgstr "تاریخ به‌روزرسانی"
+
+# ---------------------------------------------------------------------------
+# Document.SourceType choices
+# ---------------------------------------------------------------------------
+
+msgid "DOCX File"
+msgstr "فایل DOCX"
+
+msgid "Plain Text"
+msgstr "متن ساده"
+
+# ---------------------------------------------------------------------------
+# Document.Language choices
+# ---------------------------------------------------------------------------
+
+msgid "Persian"
+msgstr "فارسی"
+
+# ---------------------------------------------------------------------------
+# Document.IngestionStatus choices
+# ---------------------------------------------------------------------------
+
+msgid "Pending"
+msgstr "در انتظار"
+
+msgid "Processing"
+msgstr "در حال پردازش"
+
+msgid "Ready"
+msgstr "آماده"
+
+msgid "Failed"
+msgstr "ناموفق"
+
+# ---------------------------------------------------------------------------
+# DocumentChunk model — verbose_name / help_text
+# ---------------------------------------------------------------------------
+
+msgid "Chunk index"
+msgstr "شاخص قطعه"
+
+msgid "Zero-based sequential position within the document."
+msgstr "موقعیت ترتیبی از صفر در داخل سند."
+
+msgid "Content"
+msgstr "محتوا"
+
+msgid "Verbatim chunk passage displayed in citations."
+msgstr "متن دقیق قطعه که در ارجاعات نمایش داده می‌شود."
+
+msgid "Normalized content"
+msgstr "محتوای نرمال‌شده"
+
+msgid "Persian/English normalized text used by retrieval scorers."
+msgstr "متن نرمال‌شده فارسی/انگلیسی مورد استفاده بازیاب‌ها."
+
+msgid "Character start"
+msgstr "شروع کاراکتر"
+
+msgid "Starting character offset in the parent document full_text."
+msgstr "موقعیت شروع کاراکتر در متن کامل سند والد."
+
+msgid "Character end"
+msgstr "پایان کاراکتر"
+
+msgid "Ending character offset in the parent document full_text."
+msgstr "موقعیت پایان کاراکتر در متن کامل سند والد."
+
+msgid "Token estimate"
+msgstr "تخمین توکن"
+
+msgid "Approximate bilingual word/token count for this chunk."
+msgstr "تعداد تقریبی کلمات/توکن‌های دوزبانه این قطعه."
+
+msgid "Chunk-level metadata inherited from the parent document."
+msgstr "فراداده سطح قطعه به ارث رسیده از سند والد."
+
+msgid "Embedding"
+msgstr "بردار تعبیه"
+
+msgid "Optional cached dense embedding vector."
+msgstr "بردار تعبیه متراکم ذخیره‌شده (اختیاری)."
+
+msgid "Document Chunk"
+msgstr "قطعه سند"
+
+msgid "Document Chunks"
+msgstr "قطعات سند"
+
+# ---------------------------------------------------------------------------
+# DocumentAdmin — fieldsets, actions, messages
+# ---------------------------------------------------------------------------
+
+msgid "Document Source"
+msgstr "منبع سند"
+
+msgid "Content & Preview"
+msgstr "محتوا و پیش‌نمایش"
+
+msgid "Ingestion Telemetry"
+msgstr "تله‌متری نمایه‌سازی"
+
+msgid "Full text preview"
+msgstr "پیش‌نمایش متن کامل"
+
+msgid "Re-index selected documents"
+msgstr "بازنمایه‌سازی اسناد انتخاب‌شده"
+
+msgid "Re-indexed %(count)d document."
+msgid_plural "Re-indexed %(count)d documents."
+msgstr[0] "%(count)d سند بازنمایه‌سازی شد."
+msgstr[1] "%(count)d سند بازنمایه‌سازی شدند."
+
+msgid "%(count)d document failed re-indexing."
+msgid_plural "%(count)d documents failed re-indexing."
+msgstr[0] "بازنمایه‌سازی %(count)d سند ناموفق بود."
+msgstr[1] "بازنمایه‌سازی %(count)d سند ناموفق بود."
+
+msgid "Document '%(title)s' indexed cleanly (%(count)s chunks)."
+msgstr "سند '%(title)s' با موفقیت نمایه‌سازی شد (%(count)s قطعه)."
+
+msgid "Document '%(title)s' failed ingestion: %(error)s"
+msgstr "نمایه‌سازی سند '%(title)s' ناموفق بود: %(error)s"
+
+# ---------------------------------------------------------------------------
+# documents/services/ingestion.py — validation errors
+# ---------------------------------------------------------------------------
+
+msgid "Document has no text content to index."
+msgstr "سند هیچ محتوای متنی برای نمایه‌سازی ندارد."
+
+msgid "Document text produced zero indexable chunks."
+msgstr "متن سند هیچ قطعه قابل نمایه‌سازی تولید نکرد."
+
+msgid "Failed to read DOCX file '%(filename)s': %(error)s"
+msgstr "خواندن فایل DOCX '%(filename)s' ناموفق بود: %(error)s"
+
+# ---------------------------------------------------------------------------
+# documents/serializers.py — validation errors
+# ---------------------------------------------------------------------------
+
+msgid "File exceeds maximum allowed size of %(max_mb)s MB."
+msgstr "فایل از حداکثر اندازه مجاز %(max_mb)s مگابایت بیشتر است."
+
+msgid "Uploaded file is empty."
+msgstr "فایل بارگذاری‌شده خالی است."
+
+msgid "Unsupported file extension '%(ext)s'. Allowed: %(allowed)s."
+msgstr "پسوند فایل '%(ext)s' پشتیبانی نمی‌شود. مجاز: %(allowed)s."
+
+msgid "Provide either non-empty full_text or a valid source_file."
+msgstr "باید یا full_text غیرخالی یا source_file معتبر ارائه دهید."
+
+msgid "Title cannot be blank."
+msgstr "عنوان نمی‌تواند خالی باشد."
+
+msgid "full_text cannot be blank."
+msgstr "full_text نمی‌تواند خالی باشد."
+
+msgid "Metadata must be a JSON object."
+msgstr "فراداده باید یک شیء JSON باشد."
+
+msgid "Metadata must be valid JSON."
+msgstr "فراداده باید JSON معتبر باشد."
+
+msgid "Must be a list of UUID strings."
+msgstr "باید فهرستی از رشته‌های UUID باشد."
+
+msgid "Invalid UUID: %(value)s"
+msgstr "UUID نامعتبر: %(value)s"
+
+# ---------------------------------------------------------------------------
+# documents/parsers — errors
+# ---------------------------------------------------------------------------
+
+msgid "The uploaded DOCX file '%(filename)s' contains no readable text."
+msgstr "فایل DOCX بارگذاری‌شده '%(filename)s' هیچ متن قابل خواندنی ندارد."
+
+msgid "The uploaded text file '%(filename)s' is empty."
+msgstr "فایل متنی بارگذاری‌شده '%(filename)s' خالی است."
+
+msgid "Text file '%(filename)s' is not valid UTF-8."
+msgstr "فایل متنی '%(filename)s' رمزگذاری UTF-8 معتبر ندارد."
+
+# ---------------------------------------------------------------------------
+# core/config_loader.py — validation errors
+# ---------------------------------------------------------------------------
+
+msgid "Configuration file not found: %(path)s"
+msgstr "فایل پیکربندی یافت نشد: %(path)s"
+
+msgid "Invalid JSON in configuration file %(path)s: %(error)s"
+msgstr "JSON نامعتبر در فایل پیکربندی %(path)s: %(error)s"
+
+msgid "Configuration root must be a JSON object: %(path)s"
+msgstr "ریشه پیکربندی باید یک شیء JSON باشد: %(path)s"
+
+msgid "Configuration %(path)s is missing required keys: %(keys)s"
+msgstr "پیکربندی %(path)s کلیدهای اجباری را ندارد: %(keys)s"
+
+msgid "chunk_size must be positive and greater than non-negative chunk_overlap."
+msgstr "chunk_size باید مثبت و بزرگ‌تر از chunk_overlap غیرمنفی باشد."
+
+msgid "default_top_k must be between 1 and max_top_k."
+msgstr "default_top_k باید بین ۱ و max_top_k باشد."
+
+msgid "languages must be a non-empty list."
+msgstr "languages باید یک فهرست غیرخالی باشد."
+
+msgid "Each language entry must define code, name, direction."
+msgstr "هر ورودی زبان باید code، name و direction را تعریف کند."
+
+msgid "Invalid language direction for %(code)s."
+msgstr "جهت زبان نامعتبر برای %(code)s."
+
+msgid "Default language code must exist in languages list."
+msgstr "کد زبان پیش‌فرض باید در فهرست زبان‌ها وجود داشته باشد."
+
+msgid "not_found_messages must be a non-empty mapping."
+msgstr "not_found_messages باید یک نگاشت غیرخالی باشد."
+
+msgid "Theme %(path)s is missing required color tokens."
+msgstr "پوسته %(path)s توکن‌های رنگ اجباری را ندارد."
+
+msgid "Theme %(path)s fonts must be a JSON object."
+msgstr "فونت‌های پوسته %(path)s باید یک شیء JSON باشند."
+
+# ---------------------------------------------------------------------------
+# core/registry.py — errors
+# ---------------------------------------------------------------------------
+
+msgid "Service registry key cannot be empty."
+msgstr "کلید رجیستری سرویس نمی‌تواند خالی باشد."
+
+msgid "Unknown %(category)s service '%(key)s'."
+msgstr "سرویس %(category)s با کلید '%(key)s' ناشناخته است."
+
+# ---------------------------------------------------------------------------
+# qa/serializers.py — validation errors
+# ---------------------------------------------------------------------------
+
+msgid "Question must not be blank."
+msgstr "پرسش نمی‌تواند خالی باشد."
+
+# ---------------------------------------------------------------------------
+# App verbose_name strings
+# ---------------------------------------------------------------------------
+
+msgid "Question Answering"
+msgstr "پرسش و پاسخ"
+
+msgid "Core"
+msgstr "هسته"
+

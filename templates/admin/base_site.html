@@ -45,6 +45,10 @@
 {% endblock %}
 
 {% block userlinks %}
+<a href="{% url 'admin:qa_console' %}" class="gz-console-nav-link">
+  <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+  <span>{% trans "Q&A Console" %}</span>
+</a>
 <form method="post" action="{% url 'admin-set-language' %}" class="gz-switcher-form">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
