@@ -68,7 +68,6 @@ jobs:
   django-tdd-postgres:
     name: Django Checks & Pytest TDD (PostgreSQL 16)
     needs: lint-and-validate
-    if: hashFiles('manage.py') != ''
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -129,7 +128,6 @@ jobs:
   docker-smoke:
     name: Docker Compose Build & Health Smoke Test
     needs: django-tdd-postgres
-    if: hashFiles('Dockerfile') != '' && hashFiles('docker-compose.yml') != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
