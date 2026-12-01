@@ -16,20 +16,6 @@ from qa.models import Answer, QueryLog, Question
 from qa.services.rag import QuestionAnsweringService
 
 
-@admin.register(Question)
-class QuestionAdmin(admin.ModelAdmin):
-    list_display = ["short_text", "language", "top_k", "created_at"]
-    list_filter = ["language", "created_at"]
-    search_fields = ["text"]
-    readonly_fields = ["id", "created_at"]
-    ordering = ["-created_at"]
-
-    def short_text(self, obj: Question) -> str:
-        return obj.text[:80]
-
-    short_text.short_description = _("Question")  # type: ignore[attr-defined]
-
-
 class AnswerInline(admin.StackedInline):
     model = Answer
     extra = 0
@@ -45,6 +31,21 @@ class AnswerInline(admin.StackedInline):
     ]
     can_delete = False
     show_change_link = False
+
+
+@admin.register(Question)
+class QuestionAdmin(admin.ModelAdmin):
+    list_display = ["short_text", "language", "top_k", "created_at"]
+    list_filter = ["language", "created_at"]
+    search_fields = ["text"]
+    readonly_fields = ["id", "created_at"]
+    ordering = ["-created_at"]
+    inlines = [AnswerInline]
+
+    def short_text(self, obj: Question) -> str:
+        return obj.text[:80]
+
+    short_text.short_description = _("Question")  # type: ignore[attr-defined]
 
 
 @admin.register(Answer)

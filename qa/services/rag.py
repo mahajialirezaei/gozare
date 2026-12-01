@@ -56,6 +56,40 @@ def _extract_response_text(response: Any) -> str:
     return str(content).strip()
 
 
+_FOREIGN_SCRIPT_RE = re.compile(
+    r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\u0400-\u04ff]+"
+)
+
+
+def _translate_to_persian(token: str) -> str:
+    """Translate a stray foreign-script token to Persian via Google Translate."""
+    import json as _json
+    import urllib.parse
+    import urllib.request
+
+    try:
+        url = (
+            "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=fa&dt=t&q="
+            + urllib.parse.quote(token)
+        )
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=3) as resp:
+            data = _json.loads(resp.read().decode("utf-8"))
+        translated = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+        return translated or token
+    except Exception:
+        return token
+
+
+def _sanitize_persian_foreign_scripts(text: str) -> str:
+    """Replace any stray non-Persian/non-Latin script tokens (e.g. CJK) in a Persian answer."""
+    tokens = set(_FOREIGN_SCRIPT_RE.findall(text))
+    if not tokens:
+        return text
+    replacements = {tok: _translate_to_persian(tok) for tok in tokens}
+    return _FOREIGN_SCRIPT_RE.sub(lambda m: replacements.get(m.group(0), m.group(0)), text)
+
+
 class QuestionAnsweringService:
     """Coordinate hybrid retrieval, grounded LangChain generation, citations, and QueryLog."""
 
@@ -200,6 +234,8 @@ class QuestionAnsweringService:
             chat_model = llm_provider.get_chat_model()
             raw_response = chat_model.invoke(messages)
             answer_text = _extract_response_text(raw_response)
+            if target_language == "fa" and answer_text:
+                answer_text = _sanitize_persian_foreign_scripts(answer_text)
         except LLMUnavailableError as exc:
             latency_ms = int((time.perf_counter_ns() - start_ns) / 1_000_000)
             sanitized = _sanitize_error(exc)
