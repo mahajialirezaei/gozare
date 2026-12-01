@@ -30,6 +30,8 @@
     --gz-radius-sm: {{ gozare_theme.radius.sm }};
     --gz-radius-md: {{ gozare_theme.radius.md }};
     --gz-radius-lg: {{ gozare_theme.radius.lg }};
+    {% for var_name, var_val in gozare_css_vars.items %}{{ var_name }}: {{ var_val|safe }};
+    {% endfor %}
   }
 </style>
 <link rel="stylesheet" href="{% static 'admin/css/gozare_theme.css' %}">

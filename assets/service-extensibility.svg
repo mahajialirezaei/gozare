@@ -33,15 +33,15 @@
   <text x="70" y="168" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#6C5CE7">PLUGGABLE CONTRACTS</text>
   <text x="70" y="194" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F5F3FF">ServiceRegistry</text>
 
-  <rect x="70" y="214" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="70" y="214" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="86" y="237" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#00D9C0">BaseDocumentParser</text>
   <text x="86" y="256" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">docx · txt · +custom PDF / Markdown</text>
 
-  <rect x="70" y="280" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="70" y="280" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="86" y="303" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#00D9C0">BaseRetriever &amp; Embedding</text>
   <text x="86" y="322" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">hybrid (BM25 + TF-IDF) · +pgvector</text>
 
-  <rect x="70" y="346" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="70" y="346" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="86" y="369" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#00D9C0">BaseLLMProvider</text>
   <text x="86" y="388" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">openrouter (free models) · +fake / local</text>
 
@@ -50,32 +50,32 @@
   <text x="446" y="168" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#00D9C0">BILINGUAL &amp; THEMED</text>
   <text x="446" y="194" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F5F3FF">Zero-Hardcoding UI</text>
 
-  <rect x="446" y="214" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="446" y="214" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="462" y="237" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F4B942">themes/{night,day}.json</text>
   <text x="462" y="256" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">Arcane Archive (dark) · Morning Archive (light)</text>
 
-  <rect x="446" y="280" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="446" y="280" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="462" y="303" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F4B942">locale/{fa,en}/django.po</text>
   <text x="462" y="322" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">RTL (fa) / LTR (en) catalogs + API errors</text>
 
-  <rect x="446" y="346" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="446" y="346" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="462" y="369" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F4B942">assets/fonts/ (Offline)</text>
   <text x="462" y="388" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">Pelak · JetBrains Mono · Material Symbols</text>
 
   <!-- Pillar 3: TDD & CI/CD -->
-  <rect x="800" y="136" width="352" height="286" rx="12" fill="#10293A" stroke="#00D9C0" stroke-width="1.6" />
+  <rect x="800" y="136" width="352" height="286" rx="12" fill="#10293A" stroke="#00D9C0" stroke-width="1.5" />
   <text x="822" y="168" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#00D9C0">QUALITY GATES</text>
   <text x="822" y="194" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F5F3FF">TDD &amp; GitHub CI/CD</text>
 
-  <rect x="822" y="214" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="822" y="214" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="838" y="237" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F5F3FF">Red-Green-Refactor Pytest</text>
   <text x="838" y="256" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">Unit · API Contract · E2E Integration (&gt;85% cov)</text>
 
-  <rect x="822" y="280" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="822" y="280" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="838" y="303" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F5F3FF">CI Postgres 16 Gate</text>
   <text x="838" y="322" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">ruff · compilemessages · migrations · OpenAPI</text>
 
-  <rect x="822" y="346" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1.2" />
+  <rect x="822" y="346" width="308" height="54" rx="8" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
   <text x="838" y="369" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F5F3FF">Docker Smoke Verification</text>
   <text x="838" y="388" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">One-command compose up + /api/health/ 200</text>
 

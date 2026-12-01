@@ -181,6 +181,8 @@ class QuestionAnsweringService:
             filters=clean_filters,
             language=target_language,
         )
+        telemetry = getattr(retriever, "last_telemetry", None)
+        stage_timings: dict[str, Any] = telemetry.to_dict() if hasattr(telemetry, "to_dict") else {}
         chunk_ids = [chunk.chunk_id for chunk in chunks]
         retrieval_scores = [
             {
@@ -198,6 +200,7 @@ class QuestionAnsweringService:
         # Short-circuit without LLM call when retrieval yields zero supporting passages
         if not chunks:
             latency_ms = int((time.perf_counter_ns() - start_ns) / 1_000_000)
+            stage_timings["llm_ms"] = 0.0
             answer = Answer.objects.create(
                 question=question,
                 text=not_found_message,
@@ -216,6 +219,14 @@ class QuestionAnsweringService:
                 retrieved_chunk_ids=[],
                 retrieval_scores=[],
                 latency_ms=latency_ms,
+                stage_timings=stage_timings,
+            )
+            logger.info(
+                "qa_telemetry question_id=%s status=%s retriever=%s timings=%s",
+                question.id,
+                QueryLog.Status.NOT_FOUND,
+                retriever_key,
+                stage_timings,
             )
             return AskResult(
                 question=question,
@@ -230,6 +241,7 @@ class QuestionAnsweringService:
             target_language=target_language,
         )
 
+        llm_start_ns = time.perf_counter_ns()
         try:
             chat_model = llm_provider.get_chat_model()
             raw_response = chat_model.invoke(messages)
@@ -237,6 +249,7 @@ class QuestionAnsweringService:
             if target_language == "fa" and answer_text:
                 answer_text = _sanitize_persian_foreign_scripts(answer_text)
         except LLMUnavailableError as exc:
+            stage_timings["llm_ms"] = round((time.perf_counter_ns() - llm_start_ns) / 1_000_000, 2)
             latency_ms = int((time.perf_counter_ns() - start_ns) / 1_000_000)
             sanitized = _sanitize_error(exc)
             QueryLog.objects.create(
@@ -248,10 +261,12 @@ class QuestionAnsweringService:
                 retrieved_chunk_ids=chunk_ids,
                 retrieval_scores=retrieval_scores,
                 latency_ms=latency_ms,
+                stage_timings=stage_timings,
                 error_message=sanitized,
             )
             raise
         except Exception as exc:
+            stage_timings["llm_ms"] = round((time.perf_counter_ns() - llm_start_ns) / 1_000_000, 2)
             latency_ms = int((time.perf_counter_ns() - start_ns) / 1_000_000)
             sanitized = _sanitize_error(exc)
             logger.exception("Upstream LLM invocation failed for question %s", question.id)
@@ -264,10 +279,12 @@ class QuestionAnsweringService:
                 retrieved_chunk_ids=chunk_ids,
                 retrieval_scores=retrieval_scores,
                 latency_ms=latency_ms,
+                stage_timings=stage_timings,
                 error_message=sanitized,
             )
             raise LLMUnavailableError(sanitized) from exc
 
+        stage_timings["llm_ms"] = round((time.perf_counter_ns() - llm_start_ns) / 1_000_000, 2)
         latency_ms = int((time.perf_counter_ns() - start_ns) / 1_000_000)
         is_not_found = not answer_text or answer_text.strip() == not_found_message.strip()
 
@@ -300,6 +317,14 @@ class QuestionAnsweringService:
             retrieved_chunk_ids=chunk_ids,
             retrieval_scores=retrieval_scores,
             latency_ms=latency_ms,
+            stage_timings=stage_timings,
+        )
+        logger.info(
+            "qa_telemetry question_id=%s status=%s retriever=%s timings=%s",
+            question.id,
+            log_status,
+            retriever_key,
+            stage_timings,
         )
         return AskResult(
             question=question,

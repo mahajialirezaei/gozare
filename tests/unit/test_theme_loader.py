@@ -41,8 +41,8 @@ def test_night_and_day_themes_match_design_contract() -> None:
 
     assert day["colors"]["base"] == "#FAF9F6"
     assert day["colors"]["primary"] == "#5A4FCF"
-    assert day["colors"]["accent"] == "#00A896"
-    assert day["colors"]["highlight"] == "#E6A817"
+    assert day["colors"]["accent"] == "#007A6E"
+    assert day["colors"]["highlight"] == "#7A5200"
 
     # Self-hosted font tokens
     for theme in (night, day):

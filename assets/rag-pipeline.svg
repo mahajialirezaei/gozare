@@ -18,7 +18,7 @@
       <stop offset="100%" stop-color="#00D9C0" />
     </linearGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8" />
     </marker>
     <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D9C0" />
@@ -41,23 +41,23 @@
   <text x="68" y="190" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Document</text>
   <text x="68" y="214" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Stored full_text &amp; metadata</text>
 
-  <line x1="300" y1="200" x2="330" y2="200" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="300" y1="200" x2="330" y2="200" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
 
   <rect x="332" y="158" width="252" height="84" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
   <text x="352" y="190" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Chunk</text>
   <text x="352" y="214" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">LangChain splitter (rag.json)</text>
 
-  <line x1="584" y1="200" x2="614" y2="200" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="584" y1="200" x2="614" y2="200" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
 
   <rect x="616" y="158" width="252" height="84" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
   <text x="636" y="190" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Normalize</text>
   <text x="636" y="214" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Persian/English folding &amp; tokens</text>
 
-  <line x1="868" y1="200" x2="898" y2="200" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="868" y1="200" x2="898" y2="200" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
 
-  <rect x="900" y="158" width="252" height="84" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.6" />
-  <text x="920" y="190" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Chunk Store</text>
-  <text x="920" y="214" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#CBD5E1">PostgreSQL JSONB / SQLite</text>
+  <rect x="900" y="158" width="252" height="84" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.5" />
+  <text x="920" y="190" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Vector &amp; FTS Store</text>
+  <text x="920" y="214" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#CBD5E1">pgvector HNSW + tsvector GIN</text>
 
   <!-- Section 2: Question Time -->
   <text x="48" y="280" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#00D9C0">QUESTION TIME</text>
@@ -65,50 +65,50 @@
   <!-- Question Node -->
   <rect x="48" y="380" width="204" height="88" rx="10" fill="#151A35" stroke="#6C5CE7" stroke-opacity="0.6" stroke-width="1.5" />
   <text x="68" y="414" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Question</text>
-  <text x="68" y="438" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Language, top_k &amp; filters</text>
+  <text x="68" y="438" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Language, top_k &amp; SQL filters</text>
 
   <!-- Fan-out connectors -->
-  <line x1="252" y1="424" x2="278" y2="424" stroke="#64748B" stroke-width="2" />
-  <line x1="278" y1="336" x2="278" y2="512" stroke="#64748B" stroke-width="2" />
-  <line x1="278" y1="336" x2="304" y2="336" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
-  <line x1="278" y1="424" x2="304" y2="424" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
-  <line x1="278" y1="512" x2="304" y2="512" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="252" y1="424" x2="278" y2="424" stroke="#94A3B8" stroke-width="2" />
+  <line x1="278" y1="336" x2="278" y2="512" stroke="#94A3B8" stroke-width="2" />
+  <line x1="278" y1="336" x2="304" y2="336" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="278" y1="424" x2="304" y2="424" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="278" y1="512" x2="304" y2="512" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- 3 Retrieval Modes -->
   <rect x="306" y="298" width="256" height="76" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
-  <text x="326" y="328" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#F5F3FF">BM25 Lexical (Default)</text>
-  <text x="326" y="351" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">rank-bm25 over normalized chunks</text>
+  <text x="326" y="328" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#F5F3FF">tsvector GIN / BM25</text>
+  <text x="326" y="351" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Sparse bilingual lexical ranking</text>
 
   <rect x="306" y="386" width="256" height="76" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
-  <text x="326" y="416" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#F5F3FF">TF-IDF Cosine</text>
-  <text x="326" y="439" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">scikit-learn word &amp; char n-grams</text>
+  <text x="326" y="416" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#F5F3FF">pgvector HNSW</text>
+  <text x="326" y="439" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Dense cosine ANN (m=16, ef=128)</text>
 
   <rect x="306" y="474" width="256" height="76" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
-  <text x="326" y="504" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#F5F3FF">Optional Embeddings</text>
-  <text x="326" y="527" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Pluggable BaseEmbeddingProvider</text>
+  <text x="326" y="504" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#F5F3FF">RRF Rank Fusion</text>
+  <text x="326" y="527" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Scale-invariant fusion (rrf_k=60)</text>
 
   <!-- Converge connectors -->
-  <line x1="562" y1="336" x2="588" y2="336" stroke="#64748B" stroke-width="2" />
-  <line x1="562" y1="424" x2="588" y2="424" stroke="#64748B" stroke-width="2" />
-  <line x1="562" y1="512" x2="588" y2="512" stroke="#64748B" stroke-width="2" />
-  <line x1="588" y1="336" x2="588" y2="512" stroke="#64748B" stroke-width="2" />
-  <line x1="588" y1="424" x2="614" y2="424" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="562" y1="336" x2="588" y2="336" stroke="#94A3B8" stroke-width="2" />
+  <line x1="562" y1="424" x2="588" y2="424" stroke="#94A3B8" stroke-width="2" />
+  <line x1="562" y1="512" x2="588" y2="512" stroke="#94A3B8" stroke-width="2" />
+  <line x1="588" y1="336" x2="588" y2="512" stroke="#94A3B8" stroke-width="2" />
+  <line x1="588" y1="424" x2="614" y2="424" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Rerank & Filter -->
   <rect x="616" y="380" width="224" height="88" rx="10" fill="#151A35" stroke="#F4B942" stroke-opacity="0.65" stroke-width="1.5" />
-  <text x="636" y="414" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Rerank &amp; filter</text>
-  <text x="636" y="438" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Score fusion + doc diversity</text>
+  <text x="636" y="414" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F5F3FF">Cross-Encoder</text>
+  <text x="636" y="438" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">250ms budget + diversity</text>
 
   <line x1="840" y1="424" x2="870" y2="424" stroke="#00D9C0" stroke-width="2" marker-end="url(#arrow-teal)" />
 
   <!-- Generate -->
-  <rect x="872" y="328" width="280" height="96" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.6" />
+  <rect x="872" y="328" width="280" height="96" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.5" />
   <text x="892" y="360" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#F5F3FF">Generate</text>
   <text x="892" y="384" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#CBD5E1">LangChain + OpenRouter / mock</text>
   <text x="892" y="404" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#00D9C0">Grounded prompt (config/prompts.json)</text>
 
   <!-- Arrow down to Validate & Record -->
-  <line x1="1012" y1="424" x2="1012" y2="458" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="1012" y1="424" x2="1012" y2="458" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Validate + Record -->
   <rect x="872" y="460" width="280" height="90" rx="10" fill="#151A35" stroke="#6C5CE7" stroke-opacity="0.7" stroke-width="1.5" />

@@ -49,8 +49,19 @@ class DocumentIngestionService:
             return compute_checksum(document.full_text) == document.checksum
         return False
 
-    def ingest(self, document: Document, *, parse_file: bool | None = None) -> Document:
+    def ingest(
+        self,
+        document: Document,
+        *,
+        parse_file: bool | None = None,
+        force: bool = False,
+    ) -> Document:
         """Parse (when applicable), split, and atomically store DocumentChunk rows."""
+        from django.conf import settings
+        from django.db import connection
+
+        from core.config_loader import load_rag_config
+
         document.ingestion_status = Document.IngestionStatus.PROCESSING
         document.ingestion_error = ""
         document.save(update_fields=["ingestion_status", "ingestion_error", "updated_at"])
@@ -76,6 +87,44 @@ class DocumentIngestionService:
                 document.language = detect_language(document.full_text)
 
             checksum = compute_checksum(document.full_text)
+            rag_cfg = load_rag_config()["retrieval"]
+            emb_version = str(rag_cfg.get("embedding_version", "v1"))
+            provider_key = str(getattr(settings, "GOZARE_ACTIVE_EMBEDDING_PROVIDER", "")).strip()
+            target_emb_version = emb_version if provider_key else ""
+
+            # Idempotent skip if checksum and embeddings already match; sync title/language metadata
+            if (
+                not force
+                and document.checksum == checksum
+                and document.chunk_count > 0
+                and document.chunks.filter(embedding_version=target_emb_version).count()
+                == document.chunk_count
+            ):
+                base_chunk_meta = dict(document.metadata or {})
+                base_chunk_meta.update(
+                    {
+                        "source_title": document.title,
+                        "language": document.language,
+                    }
+                )
+                document.chunks.update(
+                    language=document.language,
+                    ingestion_status=Document.IngestionStatus.READY,
+                    metadata=base_chunk_meta,
+                )
+                document.ingestion_status = Document.IngestionStatus.READY
+                document.ingestion_error = ""
+                document.save(
+                    update_fields=[
+                        "language",
+                        "metadata",
+                        "ingestion_status",
+                        "ingestion_error",
+                        "updated_at",
+                    ]
+                )
+                return document
+
             text_chunks = self.chunking_service.split_text(document.full_text)
             if not text_chunks:
                 raise DocumentParsingError(_("Document text produced zero indexable chunks."))
@@ -88,6 +137,15 @@ class DocumentIngestionService:
                 }
             )
 
+            # Optional batch embedding when an embedding provider is active
+            embeddings_batch: list[list[float]] | None = None
+            provider_key = str(getattr(settings, "GOZARE_ACTIVE_EMBEDDING_PROVIDER", "")).strip()
+            if provider_key:
+                emb_registry = build_registry_from_settings("embeddings")
+                if provider_key in emb_registry.list_keys():
+                    provider = emb_registry.get(provider_key)
+                    embeddings_batch = provider.embed_documents([c.content for c in text_chunks])
+
             with transaction.atomic():
                 document.chunks.all().delete()
                 chunk_objects = [
@@ -96,14 +154,31 @@ class DocumentIngestionService:
                         chunk_index=item.chunk_index,
                         content=item.content,
                         normalized_content=item.normalized_content,
+                        content_hash=compute_checksum(item.content),
+                        language=document.language,
+                        ingestion_status=Document.IngestionStatus.READY,
+                        embedding_version=emb_version if embeddings_batch else "",
+                        embedding=(embeddings_batch[idx] if embeddings_batch else None),
+                        embedding_vector=(
+                            embeddings_batch[idx]
+                            if embeddings_batch and connection.vendor == "postgresql"
+                            else None
+                        ),
                         char_start=item.char_start,
                         char_end=item.char_end,
                         token_estimate=item.token_estimate,
                         metadata=dict(base_chunk_meta),
                     )
-                    for item in text_chunks
+                    for idx, item in enumerate(text_chunks)
                 ]
                 DocumentChunk.objects.bulk_create(chunk_objects)
+
+                if connection.vendor == "postgresql":
+                    from django.contrib.postgres.search import SearchVector
+
+                    DocumentChunk.objects.filter(document=document).update(
+                        search_vector=SearchVector("normalized_content", config="simple")
+                    )
 
                 document.checksum = checksum
                 document.chunk_count = len(chunk_objects)

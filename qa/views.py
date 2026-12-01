@@ -175,6 +175,7 @@ class HealthAPIView(APIView):
             "active_services": {
                 "llm_provider": str(getattr(dj_settings, "GOZARE_ACTIVE_LLM_PROVIDER", "")),
                 "retriever": str(getattr(dj_settings, "GOZARE_ACTIVE_RETRIEVER", "")),
+                "reranker": str(getattr(dj_settings, "GOZARE_ACTIVE_RERANKER", "")),
                 "parsers": build_registry_from_settings("parsers").list_keys(),
             },
         }

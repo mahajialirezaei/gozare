@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gozare (گزاره) Design System v2.0.0</title>
+  <style>
+    :root {
+      --bg: #0B1026;
+      --surface: #151A35;
+      --elevated: #10293A;
+      --border: #2D375E;
+      --text: #F5F3FF;
+      --muted: #94A3B8;
+      --primary: #8E82FF;
+      --accent: #00D9C0;
+      --danger: #FF6B6B;
+      --on-primary: #F5F3FF;
+    }
+    html[data-theme="day"] {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --elevated: #F3F2EE;
+      --border: #E2E0D8;
+      --text: #1E1E2F;
+      --muted: #5A5A72;
+      --primary: #5A4FCF;
+      --accent: #007A6E;
+      --danger: #B91C1C;
+      --on-primary: #FFFFFF;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding: 32px 20px;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-block-end: 16px;
+      border-block-end: 1px solid var(--border);
+      margin-block-end: 24px;
+    }
+    .controls { display: flex; gap: 8px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .citation {
+      background: var(--elevated);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .empty {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    table { width: 100%; border-collapse: collapse; margin-block-start: 12px; }
+    th, td { text-align: start; padding: 8px; border-block-end: 1px solid var(--border); }
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      margin-inline-end: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Gozare (گزاره) Design System v2.0.0</h1>
+      <p style="color:var(--muted);margin:0">
+        Three-tier token reference &amp; 6 component contracts
+      </p>
+    </div>
+    <div class="controls">
+      <button
+        class="btn"
+        onclick="document.documentElement.dataset.theme =
+          document.documentElement.dataset.theme === 'night' ? 'day' : 'night'">
+        Toggle Night/Day
+      </button>
+      <button
+        class="btn"
+        onclick="document.documentElement.dir =
+          document.documentElement.dir === 'ltr' ? 'rtl' : 'ltr'">
+        Toggle LTR/RTL
+      </button>
+    </div>
+  </header>
+
+  <section>
+    <h2>Component Contracts</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Button (<code>.gz-btn</code>)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn">Secondary</button>
+          <button class="btn btn-danger">Danger</button>
+          <button class="btn" disabled style="opacity:0.6">Disabled</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2. Badge (<code>.gz-badge</code>)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" style="color:var(--accent)">ready</span>
+          <span class="badge">pending</span>
+          <span class="badge" style="color:var(--danger)">failed</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>3. Citation Block (<code>.gz-citation</code>)</h3>
+        <div class="citation">
+          <div style="font-size:12px;color:var(--muted)">
+            <strong>[C1]</strong> Gozare Guide · #0 · score=0.94
+          </div>
+          <p style="margin:6px 0 0">
+            Hybrid retrieval combines pgvector HNSW and tsvector GIN via RRF.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>4. Chunk Card (<code>.gz-chunk-card</code>)</h3>
+        <div class="card" style="background:var(--elevated)">
+          <div style="font-family:monospace;font-size:12px;color:var(--muted)">
+            chunk #0 · 0..420 · 64 tokens
+          </div>
+          <p style="margin:6px 0 0">Normalized bilingual passage content.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>5. Empty State (<code>.gz-empty-state</code>)</h3>
+        <div class="empty">No supporting citations found in indexed documents.</div>
+      </div>
+      <div class="card">
+        <h3>6. Loading State (<code>.gz-loading-state</code>)</h3>
+        <div
+          class="card"
+          style="background:var(--elevated);color:var(--muted)"
+          role="status"
+          aria-live="polite">
+          Retrieving &amp; reranking candidate passages...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-block-start:32px">
+    <h2>Semantic Tokens (Night vs Day)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Night — Arcane Archive</h3>
+        <table><tbody><tr><td><code>semantic.night.surface.canvas</code></td><td><span class="swatch" style="background:#0B1026"></span><code>#0B1026</code></td></tr>
+<tr><td><code>semantic.night.surface.default</code></td><td><span class="swatch" style="background:#151A35"></span><code>#151A35</code></td></tr>
+<tr><td><code>semantic.night.surface.elevated</code></td><td><span class="swatch" style="background:#10293A"></span><code>#10293A</code></td></tr>
+<tr><td><code>semantic.night.border.hairline</code></td><td><span class="swatch" style="background:#2D375E"></span><code>#2D375E</code></td></tr>
+<tr><td><code>semantic.night.text.primary</code></td><td><span class="swatch" style="background:#F5F3FF"></span><code>#F5F3FF</code></td></tr>
+<tr><td><code>semantic.night.text.muted</code></td><td><span class="swatch" style="background:#94A3B8"></span><code>#94A3B8</code></td></tr>
+<tr><td><code>semantic.night.text.on_primary</code></td><td><span class="swatch" style="background:#F5F3FF"></span><code>#F5F3FF</code></td></tr>
+<tr><td><code>semantic.night.action.primary</code></td><td><span class="swatch" style="background:#8E82FF"></span><code>#8E82FF</code></td></tr>
+<tr><td><code>semantic.night.action.accent</code></td><td><span class="swatch" style="background:#00D9C0"></span><code>#00D9C0</code></td></tr>
+<tr><td><code>semantic.night.action.danger</code></td><td><span class="swatch" style="background:#FF6B6B"></span><code>#FF6B6B</code></td></tr>
+<tr><td><code>semantic.night.status.ready.fg</code></td><td><span class="swatch" style="background:#00D9C0"></span><code>#00D9C0</code></td></tr>
+<tr><td><code>semantic.night.status.ready.bg</code></td><td><span class="swatch" style="background:#10293A"></span><code>#10293A</code></td></tr>
+<tr><td><code>semantic.night.status.processing.fg</code></td><td><span class="swatch" style="background:#F4B942"></span><code>#F4B942</code></td></tr>
+<tr><td><code>semantic.night.status.processing.bg</code></td><td><span class="swatch" style="background:#10293A"></span><code>#10293A</code></td></tr>
+<tr><td><code>semantic.night.status.pending.fg</code></td><td><span class="swatch" style="background:#CBD5E1"></span><code>#CBD5E1</code></td></tr>
+<tr><td><code>semantic.night.status.pending.bg</code></td><td><span class="swatch" style="background:#151A35"></span><code>#151A35</code></td></tr>
+<tr><td><code>semantic.night.status.failed.fg</code></td><td><span class="swatch" style="background:#FF6B6B"></span><code>#FF6B6B</code></td></tr>
+<tr><td><code>semantic.night.status.failed.bg</code></td><td><span class="swatch" style="background:#151A35"></span><code>#151A35</code></td></tr></tbody></table>
+      </div>
+      <div class="card">
+        <h3>Day — Morning Archive</h3>
+        <table><tbody><tr><td><code>semantic.day.surface.canvas</code></td><td><span class="swatch" style="background:#FAF9F6"></span><code>#FAF9F6</code></td></tr>
+<tr><td><code>semantic.day.surface.default</code></td><td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td></tr>
+<tr><td><code>semantic.day.surface.elevated</code></td><td><span class="swatch" style="background:#F3F2EE"></span><code>#F3F2EE</code></td></tr>
+<tr><td><code>semantic.day.border.hairline</code></td><td><span class="swatch" style="background:#E2E0D8"></span><code>#E2E0D8</code></td></tr>
+<tr><td><code>semantic.day.text.primary</code></td><td><span class="swatch" style="background:#1E1E2F"></span><code>#1E1E2F</code></td></tr>
+<tr><td><code>semantic.day.text.muted</code></td><td><span class="swatch" style="background:#5A5A72"></span><code>#5A5A72</code></td></tr>
+<tr><td><code>semantic.day.text.on_primary</code></td><td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td></tr>
+<tr><td><code>semantic.day.action.primary</code></td><td><span class="swatch" style="background:#5A4FCF"></span><code>#5A4FCF</code></td></tr>
+<tr><td><code>semantic.day.action.accent</code></td><td><span class="swatch" style="background:#007A6E"></span><code>#007A6E</code></td></tr>
+<tr><td><code>semantic.day.action.danger</code></td><td><span class="swatch" style="background:#B91C1C"></span><code>#B91C1C</code></td></tr>
+<tr><td><code>semantic.day.status.ready.fg</code></td><td><span class="swatch" style="background:#006B5E"></span><code>#006B5E</code></td></tr>
+<tr><td><code>semantic.day.status.ready.bg</code></td><td><span class="swatch" style="background:#CCFBF1"></span><code>#CCFBF1</code></td></tr>
+<tr><td><code>semantic.day.status.processing.fg</code></td><td><span class="swatch" style="background:#7A5200"></span><code>#7A5200</code></td></tr>
+<tr><td><code>semantic.day.status.processing.bg</code></td><td><span class="swatch" style="background:#FEF3C7"></span><code>#FEF3C7</code></td></tr>
+<tr><td><code>semantic.day.status.pending.fg</code></td><td><span class="swatch" style="background:#5A5A72"></span><code>#5A5A72</code></td></tr>
+<tr><td><code>semantic.day.status.pending.bg</code></td><td><span class="swatch" style="background:#F3F2EE"></span><code>#F3F2EE</code></td></tr>
+<tr><td><code>semantic.day.status.failed.fg</code></td><td><span class="swatch" style="background:#B91C1C"></span><code>#B91C1C</code></td></tr>
+<tr><td><code>semantic.day.status.failed.bg</code></td><td><span class="swatch" style="background:#FEE2E2"></span><code>#FEE2E2</code></td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

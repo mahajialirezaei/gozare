@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import uuid
 
+from django.contrib.postgres.search import SearchVectorField
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from pgvector.django import VectorField
 
 
 class Document(models.Model):
@@ -170,7 +172,50 @@ class DocumentChunk(models.Model):
         null=True,
         blank=True,
         verbose_name=_("Embedding"),
-        help_text=_("Optional cached dense embedding vector."),
+        help_text=_("Optional cached dense embedding vector (JSON fallback)."),
+    )
+    embedding_vector = VectorField(
+        dimensions=384,
+        null=True,
+        blank=True,
+        verbose_name=_("Embedding vector"),
+        help_text=_("Dense pgvector embedding for HNSW approximate nearest-neighbor search."),
+    )
+    embedding_version = models.CharField(
+        max_length=32,
+        default="",
+        blank=True,
+        db_index=True,
+        verbose_name=_("Embedding version"),
+        help_text=_("Active embedding model version tag for zero-downtime re-embedding."),
+    )
+    content_hash = models.CharField(
+        max_length=64,
+        default="",
+        blank=True,
+        db_index=True,
+        verbose_name=_("Content hash"),
+        help_text=_("SHA-256 hash of chunk content for idempotent upserts."),
+    )
+    language = models.CharField(
+        max_length=8,
+        default="en",
+        db_index=True,
+        verbose_name=_("Language"),
+        help_text=_("Denormalized parent document language for single-table SQL filtering."),
+    )
+    ingestion_status = models.CharField(
+        max_length=16,
+        default="ready",
+        db_index=True,
+        verbose_name=_("Ingestion status"),
+        help_text=_("Denormalized parent document ingestion status."),
+    )
+    search_vector = SearchVectorField(
+        null=True,
+        blank=True,
+        verbose_name=_("Search vector"),
+        help_text=_("PostgreSQL tsvector for GIN-indexed sparse full-text retrieval."),
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
@@ -179,6 +224,9 @@ class DocumentChunk(models.Model):
 
     class Meta:
         ordering = ["document", "chunk_index"]
+        indexes = [
+            models.Index(fields=["ingestion_status", "language"], name="idx_chunk_status_lang"),
+        ]
         constraints = [
             models.UniqueConstraint(
                 fields=["document", "chunk_index"],

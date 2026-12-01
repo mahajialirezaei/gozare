@@ -2,7 +2,7 @@ name: Gozare CI/CD
 
 on:
   push:
-    branches: ["main", "master", "00*-*"]
+    branches: ["**"]
   pull_request:
     branches: ["main", "master"]
   workflow_dispatch:
@@ -65,13 +65,19 @@ jobs:
             exit 1
           fi
 
+      - name: Run Design System & SVG Linters
+        run: |
+          python scripts/build_design_system.py --check
+          python scripts/lint_tokens.py
+          python scripts/lint_svgs.py
+
   django-tdd-postgres:
-    name: Django Checks & Pytest TDD (PostgreSQL 16)
+    name: Django Checks & Pytest TDD (PostgreSQL 16 + pgvector)
     needs: lint-and-validate
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16-alpine
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_DB: gozare_test
           POSTGRES_USER: gozare
@@ -124,6 +130,9 @@ jobs:
 
       - name: Run pytest TDD suite with coverage
         run: pytest --cov --cov-report=xml --cov-report=term-missing
+
+      - name: Run Retrieval Evaluation Harness
+        run: python manage.py eval_retrieval --dataset tests/fixtures/golden_queries.json --seed-if-empty --fail-under-recall 0.80 --fail-under-mrr 0.60
 
   docker-smoke:
     name: Docker Compose Build & Health Smoke Test

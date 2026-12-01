@@ -1,81 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 1200 300"
-     width="1200"
-     height="300"
+     viewBox="0 0 1280 460"
+     width="1280"
+     height="460"
      role="img"
-     aria-label="Gozare (گزاره) — Grounded bilingual document Q&amp;A powered by Django and LangChain.">
-  <title>Gozare (گزاره) — Bilingual Document Q&amp;A System</title>
-  <desc>Target audience: evaluators, engineers, and admins. Technical message: Gozare is a grounded bilingual FA/EN document Q&amp;A platform built on Django Admin, DRF, LangChain, PostgreSQL, and OpenRouter. Viewing context: repository README hero banner (1200x300).</desc>
+     aria-label="Gozare (گزاره) v2 — 1M-Document Grounded Bilingual RAG and Design System Architecture">
+  <title>Gozare (گزاره) v2 — 1M-Document Bilingual RAG &amp; Design System</title>
+  <desc>Target audience: engineers, evaluators, and operators. Technical message: Split-hero architectural overview of Gozare v2 showing pgvector HNSW + tsvector GIN + RRF + Cross-Encoder Reranker, Eval Harness, 3-Tier Design System, and Grounded [Cn] Citations. Viewing context: repository README hero banner (1280x460).</desc>
   <defs>
     <style type="text/css"><![CDATA[
-      @font-face {
-        font-family: 'Pelak';
-        src: url('fonts/Pelak-light.woff2') format('woff2');
-        font-weight: 300;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: 'Pelak';
-        src: url('fonts/Pelak-Regular.woff2') format('woff2');
-        font-weight: 400;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: 'Pelak';
-        src: url('fonts/Pelak-Medium.woff2') format('woff2');
-        font-weight: 500;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: 'Pelak';
-        src: url('fonts/Pelak-SemiBold.ttf') format('truetype');
-        font-weight: 600;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: 'Pelak';
-        src: url('fonts/Pelak-Bold.woff2') format('woff2');
-        font-weight: 700;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: 'Pelak';
-        src: url('fonts/Pelak-ExtraBold.ttf') format('truetype');
-        font-weight: 800;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: 'Pelak';
-        src: url('fonts/Pelak-Black.woff2') format('woff2');
-        font-weight: 900;
-        font-style: normal;
-      }
-      @font-face {
-        font-family: 'JetBrains Mono';
-        src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
-        font-weight: 400 700;
-        font-style: normal;
-      }
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+      @font-face { font-family: 'Pelak'; src: url('fonts/Pelak-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
     ]]></style>
-    <linearGradient id="bg-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1026" />
-      <stop offset="100%" stop-color="#151A35" />
-    </linearGradient>
-    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#6C5CE7" />
       <stop offset="100%" stop-color="#00D9C0" />
     </linearGradient>
-    <pattern id="subtle-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F5F3FF" stroke-opacity="0.03" stroke-width="1" />
+    <pattern id="arch-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#2D375E" stroke-opacity="0.35" stroke-width="1" />
     </pattern>
   </defs>
 
-  <!-- Canvas -->
-  <rect width="1200" height="300" fill="url(#bg-glow)" />
-  <rect width="1200" height="300" fill="url(#subtle-grid)" />
+  <!-- Canvas & Precision Architectural Grid -->
+  <rect width="1280" height="460" fill="#0B1026" />
+  <rect width="1280" height="460" fill="url(#arch-grid)" />
+  <rect x="0" y="0" width="1280" height="4" fill="url(#accent-line)" />
 
-  <!-- Unified Citation-Bracket Brand Mark (Top Right Safe Zone) -->
-  <g transform="translate(1054, 42) scale(1.4)">
+  <!-- Left Hero Panel -->
+  <rect x="40" y="36" width="584" height="388" rx="14" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+
+  <!-- Citation-Bracket Brand Mark -->
+  <g transform="translate(72, 68) scale(0.75)">
     <rect x="4" y="4" width="56" height="56" rx="12" fill="#0B1026" stroke="#2D375E" stroke-width="1.5" />
     <rect x="8" y="8" width="48" height="48" rx="9" fill="#151A35" />
     <path d="M22 16 H15 V48 H22" fill="none" stroke="#6C5CE7" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter" />
@@ -86,50 +43,74 @@
     <rect x="46" y="29" width="6.5" height="6.5" rx="1.5" fill="#F4B942" />
   </g>
 
-  <!-- Subtle Persian Brand Watermark -->
-  <text x="1144"
-        y="256"
-        text-anchor="end"
-        font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif"
-        font-size="96"
-        font-weight="700"
-        fill="#F5F3FF"
-        fill-opacity="0.06">گزاره</text>
+  <!-- Monospace Eyebrow Pill -->
+  <rect x="134" y="76" width="296" height="32" rx="6" fill="#10293A" stroke="#00D9C0" stroke-width="1" />
+  <text x="150" y="97" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#00D9C0">GOZARE v2 · 1M-DOC GROUNDED RAG</text>
 
-  <!-- 4px Accent Bar -->
-  <rect x="64" y="64" width="4" height="172" rx="2" fill="url(#accent-grad)" />
+  <!-- Primary Bilingual Title -->
+  <text x="72" y="176" font-family="'Pelak', 'Vazirmatn', system-ui, sans-serif" font-size="48" font-weight="900" fill="#F5F3FF">Gozare ·</text>
+  <text x="272" y="176" direction="rtl" text-anchor="end" font-family="'Pelak', 'Vazirmatn', system-ui, sans-serif" font-size="48" font-weight="900" fill="#00D9C0" transform="translate(110, 0)">گزاره</text>
 
-  <!-- Eyebrow / Series Label -->
-  <text x="92"
-        y="92"
-        font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-        font-size="13"
-        font-weight="700"
-        letter-spacing="3.5"
-        fill="#00D9C0">GOZARE · BILINGUAL DOCUMENT Q&amp;A</text>
+  <!-- Value Proposition Subtitle -->
+  <text x="72" y="220" font-family="'Pelak', 'Vazirmatn', system-ui, sans-serif" font-size="16" font-weight="500" fill="#CBD5E1">Sub-second bilingual FA/EN Q&amp;A with strict source citations.</text>
+  <text x="72" y="246" direction="rtl" text-anchor="end" font-family="'Pelak', 'Vazirmatn', system-ui, sans-serif" font-size="14" font-weight="500" fill="#94A3B8">پاسخ‌های مستند و قابل ردیابی در مقیاس یک میلیون سند</text>
 
-  <!-- Primary Title -->
-  <text x="92"
-        y="162"
-        font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif"
-        font-size="56"
-        font-weight="700"
-        fill="#F5F3FF">Gozare — گزاره</text>
+  <!-- 3 Status-Dot Architecture Pills -->
+  <rect x="72" y="282" width="154" height="34" rx="6" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <circle cx="90" cy="299" r="4" fill="#00D9C0" />
+  <text x="102" y="304" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#F5F3FF">pgvector HNSW</text>
 
-  <!-- Subtitle -->
-  <text x="92"
-        y="208"
-        font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif"
-        font-size="18"
-        font-weight="600"
-        fill="#94A3B8">Grounded bilingual document Q&amp;A powered by Django and LangChain.</text>
+  <rect x="238" y="282" width="150" height="34" rx="6" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <circle cx="256" cy="299" r="4" fill="#8E82FF" />
+  <text x="268" y="304" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#F5F3FF">tsvector + RRF</text>
 
-  <!-- Subtle Stack Metadata -->
-  <text x="92"
-        y="236"
-        font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="12"
-        font-weight="600"
-        letter-spacing="1.2"
-        fill="#94A3B8">DJANGO ADMIN · DRF · LANGCHAIN · POSTGRESQL · OPENROUTER · FA/EN</text>
+  <rect x="400" y="282" width="152" height="34" rx="6" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <circle cx="418" cy="299" r="4" fill="#F4B942" />
+  <text x="430" y="304" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#F5F3FF">Cross-Encoder</text>
+
+  <!-- Footer Metadata -->
+  <line x1="72" y1="354" x2="592" y2="354" stroke="#2D375E" stroke-width="1" />
+  <text x="72" y="388" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1" fill="#94A3B8">DJANGO 5 · DRF · LANGCHAIN · POSTGRESQL 16 · DESIGN SYSTEM v2</text>
+
+  <!-- Right 2x3 Architectural Bento Grid -->
+  <rect x="648" y="36" width="592" height="388" rx="14" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
+
+  <!-- Row 1 -->
+  <rect x="672" y="60" width="262" height="102" rx="10" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <rect x="672" y="76" width="4" height="70" rx="2" fill="#00D9C0" />
+  <text x="692" y="96" font-family="'Pelak', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">1M-Doc Scale</text>
+  <text x="692" y="120" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#00D9C0">HNSW m=16 · ef=128</text>
+  <text x="692" y="142" font-family="'Pelak', system-ui, sans-serif" font-size="12.5" fill="#94A3B8">SQL-pushed GIN &amp; vector filters</text>
+
+  <rect x="954" y="60" width="262" height="102" rx="10" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <rect x="954" y="76" width="4" height="70" rx="2" fill="#8E82FF" />
+  <text x="974" y="96" font-family="'Pelak', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">Hybrid + RRF</text>
+  <text x="974" y="120" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#8E82FF">rrf_k=60 rank fusion</text>
+  <text x="974" y="142" font-family="'Pelak', system-ui, sans-serif" font-size="12.5" fill="#94A3B8">Sparse tsvector + dense cosine</text>
+
+  <!-- Row 2 -->
+  <rect x="672" y="179" width="262" height="102" rx="10" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <rect x="672" y="195" width="4" height="70" rx="2" fill="#F4B942" />
+  <text x="692" y="215" font-family="'Pelak', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">Rerank Budget</text>
+  <text x="692" y="239" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#F4B942">BaseReranker ≤ 250ms</text>
+  <text x="692" y="261" font-family="'Pelak', system-ui, sans-serif" font-size="12.5" fill="#94A3B8">Cross-encoder + heuristic fallback</text>
+
+  <rect x="954" y="179" width="262" height="102" rx="10" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <rect x="954" y="195" width="4" height="70" rx="2" fill="#00D9C0" />
+  <text x="974" y="215" font-family="'Pelak', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">Eval &amp; Telemetry</text>
+  <text x="974" y="239" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#00D9C0">Recall@k · MRR · nDCG</text>
+  <text x="974" y="261" font-family="'Pelak', system-ui, sans-serif" font-size="12.5" fill="#94A3B8">Per-stage timings in QueryLog</text>
+
+  <!-- Row 3 -->
+  <rect x="672" y="298" width="262" height="102" rx="10" fill="#0B1026" stroke="#2D375E" stroke-width="1" />
+  <rect x="672" y="314" width="4" height="70" rx="2" fill="#8E82FF" />
+  <text x="692" y="334" font-family="'Pelak', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">3-Tier Design System</text>
+  <text x="692" y="358" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#8E82FF">WCAG AA · RTL/LTR</text>
+  <text x="692" y="380" font-family="'Pelak', system-ui, sans-serif" font-size="12.5" fill="#94A3B8">CI token-lint &amp; svg-lint gates</text>
+
+  <rect x="954" y="298" width="262" height="102" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.5" />
+  <rect x="954" y="314" width="4" height="70" rx="2" fill="#F4B942" />
+  <text x="974" y="334" font-family="'Pelak', system-ui, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">Grounded [Cn]</text>
+  <text x="974" y="358" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#F4B942">Zero-hallucination gate</text>
+  <text x="974" y="380" font-family="'Pelak', system-ui, sans-serif" font-size="12.5" fill="#CBD5E1">Exact citations or not-found</text>
 </svg>

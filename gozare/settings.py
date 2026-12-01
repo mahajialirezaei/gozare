@@ -182,6 +182,9 @@ GOZARE_ACTIVE_LLM_PROVIDER = (
 )
 GOZARE_ACTIVE_RETRIEVER = os.getenv("GOZARE_RETRIEVER") or "hybrid"
 GOZARE_ACTIVE_EMBEDDING_PROVIDER = os.getenv("GOZARE_EMBEDDING_PROVIDER", "").strip()
+GOZARE_ACTIVE_RERANKER = os.getenv("GOZARE_RERANKER") or GOZARE_RAG_CONFIG["retrieval"].get(
+    "reranker", "heuristic"
+)
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip()
 OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL") or GOZARE_RAG_CONFIG["llm"]["base_url"]
@@ -196,6 +199,10 @@ GOZARE_SERVICES = {
     },
     "retrievers": {
         "hybrid": "qa.retrieval.hybrid.HybridRetriever",
+    },
+    "rerankers": {
+        "heuristic": "qa.retrieval.reranker.HeuristicReranker",
+        "cross_encoder": "qa.retrieval.reranker.CrossEncoderReranker",
     },
     "embeddings": {},
     "llms": {

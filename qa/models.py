@@ -181,6 +181,11 @@ class QueryLog(models.Model):
         default=0,
         verbose_name=_("Latency (ms)"),
     )
+    stage_timings = models.JSONField(
+        default=dict,
+        blank=True,
+        verbose_name=_("Stage timings"),
+    )
     error_message = models.TextField(
         blank=True,
         verbose_name=_("Error message"),

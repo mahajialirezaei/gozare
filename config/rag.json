@@ -15,7 +15,22 @@
     "diversity_penalty": 0.15,
     "exact_match_boost": 0.20,
     "ngram_range": [1, 2],
-    "excerpt_max_chars": 280
+    "excerpt_max_chars": 280,
+    "rrf_k": 60,
+    "sparse_top_k": 100,
+    "dense_top_k": 100,
+    "reranker": "heuristic",
+    "rerank_top_n": 30,
+    "rerank_batch_size": 16,
+    "rerank_timeout_ms": 250,
+    "embedding_version": "v1",
+    "backfill_batch_size": 128,
+    "vector_index": {
+      "dimensions": 384,
+      "hnsw_m": 16,
+      "hnsw_ef_construction": 128,
+      "hnsw_ef_search": 64
+    }
   },
   "upload": {
     "max_file_size_mb": 10,

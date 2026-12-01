@@ -22,7 +22,7 @@
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D9C0" />
     </marker>
     <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8" />
     </marker>
     <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#6C5CE7" />
@@ -53,8 +53,8 @@
   <text x="638" y="222" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" fill="#00D9C0">/api/history/ · /api/health/ · /api/languages/ · /api/themes/ · /api/docs/</text>
 
   <!-- Connectors Layer 1 -> Layer 2 (placed clear of left-aligned section label B) -->
-  <line x1="540" y1="242" x2="540" y2="274" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-muted)" />
-  <line x1="884" y1="242" x2="884" y2="274" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-muted)" />
+  <line x1="540" y1="242" x2="540" y2="274" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-muted)" />
+  <line x1="884" y1="242" x2="884" y2="274" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-muted)" />
 
   <!-- Layer 2 Label -->
   <text x="48" y="270" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#00D9C0">B / CORE INFRASTRUCTURE &amp; CONFIG (core/)</text>
@@ -76,40 +76,40 @@
   <text x="820" y="354" font-family="'Pelak', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#94A3B8">Persian normalization (ي→ی, ك→ک, ZWNJ)</text>
 
   <!-- Connectors Layer 2 -> Layer 3 (placed clear of left-aligned section label C) -->
-  <line x1="540" y1="378" x2="540" y2="410" stroke="#6C5CE7" stroke-width="1.8" marker-end="url(#arrow-purple)" />
-  <line x1="884" y1="378" x2="884" y2="410" stroke="#00D9C0" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+  <line x1="540" y1="378" x2="540" y2="410" stroke="#6C5CE7" stroke-width="2" marker-end="url(#arrow-purple)" />
+  <line x1="884" y1="378" x2="884" y2="410" stroke="#00D9C0" stroke-width="2" marker-end="url(#arrow-teal)" />
 
   <!-- Layer 3 Label -->
   <text x="48" y="406" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#00D9C0">C / DOMAIN PIPELINES (documents/ &amp; qa/)</text>
 
   <!-- Layer 3 Cards -->
   <rect x="48" y="418" width="536" height="98" rx="10" fill="#151A35" stroke="#6C5CE7" stroke-opacity="0.55" stroke-width="1.5" />
-  <text x="70" y="446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">Document Ingestion Service (documents/)</text>
-  <text x="70" y="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94A3B8">DocxDocumentParser (python-docx) + PlainText parser → full_text + SHA-256</text>
-  <text x="70" y="492" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#F4B942">LangChain RecursiveCharacterTextSplitter → atomic DocumentChunk indexing</text>
+  <text x="70" y="446" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">Document Ingestion Service (documents/)</text>
+  <text x="70" y="470" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#94A3B8">DocxDocumentParser (python-docx) + PlainText parser → full_text + SHA-256</text>
+  <text x="70" y="492" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#F4B942">LangChain RecursiveCharacterTextSplitter → atomic DocumentChunk indexing</text>
 
-  <rect x="616" y="418" width="536" height="98" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.6" />
-  <text x="638" y="446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">LangChain RAG &amp; Grounding Engine (qa/)</text>
-  <text x="638" y="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#CBD5E1">HybridRetriever (BM25 + TF-IDF + filters + optional embeddings) → Reranker</text>
-  <text x="638" y="492" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#00D9C0">ChatPromptTemplate → OpenRouterLLMProvider → Grounded Answer + Citations</text>
+  <rect x="616" y="418" width="536" height="98" rx="10" fill="#10293A" stroke="#00D9C0" stroke-width="1.5" />
+  <text x="638" y="446" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#F5F3FF">LangChain RAG &amp; Grounding Engine (qa/)</text>
+  <text x="638" y="470" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#CBD5E1">HybridRetriever (BM25 + TF-IDF + filters + optional embeddings) → Reranker</text>
+  <text x="638" y="492" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#00D9C0">ChatPromptTemplate → OpenRouterLLMProvider → Grounded Answer + Citations</text>
 
   <!-- Connectors Layer 3 -> Layer 4 -->
-  <line x1="316" y1="516" x2="316" y2="546" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-muted)" />
-  <line x1="884" y1="516" x2="884" y2="546" stroke="#00D9C0" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+  <line x1="316" y1="516" x2="316" y2="546" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow-muted)" />
+  <line x1="884" y1="516" x2="884" y2="546" stroke="#00D9C0" stroke-width="2" marker-end="url(#arrow-teal)" />
 
   <!-- Layer 4 Cards (Storage, Runtime, CI/CD) -->
   <rect x="48" y="552" width="352" height="68" rx="10" fill="#10293A" stroke="#00D9C0" stroke-opacity="0.7" stroke-width="1.5" />
-  <text x="68" y="580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#F5F3FF">PostgreSQL 16 + SQLite Fallback</text>
-  <text x="68" y="602" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94A3B8">Document · DocumentChunk · Question · Answer · QueryLog</text>
+  <text x="68" y="580" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#F5F3FF">PostgreSQL 16 + SQLite Fallback</text>
+  <text x="68" y="602" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">Document · DocumentChunk · Question · Answer · QueryLog</text>
 
   <rect x="424" y="552" width="352" height="68" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
-  <text x="444" y="580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#F5F3FF">Docker Compose + Media Volume</text>
-  <text x="444" y="602" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94A3B8">One-command web + postgres:16-alpine (pg_isready)</text>
+  <text x="444" y="580" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#F5F3FF">Docker Compose + Media Volume</text>
+  <text x="444" y="602" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">One-command web + postgres:16-alpine (pg_isready)</text>
 
   <rect x="800" y="552" width="352" height="68" rx="10" fill="#151A35" stroke="#2D375E" stroke-width="1.5" />
-  <text x="820" y="580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#F5F3FF">GitHub Actions CI/CD + TDD</text>
-  <text x="820" y="602" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94A3B8">ruff · compilemessages · pytest --cov · Docker smoke</text>
+  <text x="820" y="580" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#F5F3FF">GitHub Actions CI/CD + TDD</text>
+  <text x="820" y="602" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">ruff · compilemessages · pytest --cov · Docker smoke</text>
 
   <!-- Footer Note -->
-  <text x="48" y="644" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94A3B8">Zero hardcoded secrets, URLs, prompts, colors, or UI strings — every boundary is configured via .env, config/*.json, themes/*.json, and locale/*.po.</text>
+  <text x="48" y="644" font-family="'Pelak', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">Zero hardcoded secrets, URLs, prompts, colors, or UI strings — every boundary is configured via .env, config/*.json, themes/*.json, and locale/*.po.</text>
 </svg>

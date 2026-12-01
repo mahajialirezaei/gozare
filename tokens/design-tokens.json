@@ -1,0 +1,167 @@
+{
+  "version": "2.0.0",
+  "primitive": {
+    "color": {
+      "indigo": {
+        "400": "#8E82FF",
+        "500": "#6C5CE7",
+        "600": "#5A4FCF",
+        "700": "#483DB8"
+      },
+      "teal": {
+        "400": "#00D9C0",
+        "600": "#007A6E",
+        "700": "#006B5E",
+        "100": "#CCFBF1"
+      },
+      "amber": {
+        "400": "#F4B942",
+        "800": "#7A5200",
+        "100": "#FEF3C7"
+      },
+      "coral": {
+        "400": "#FF6B6B",
+        "700": "#B91C1C",
+        "100": "#FEE2E2"
+      },
+      "slate": {
+        "950": "#0B1026",
+        "900": "#151A35",
+        "850": "#10293A",
+        "800": "#1E1E2F",
+        "700": "#2D375E",
+        "500": "#5A5A72",
+        "400": "#94A3B8",
+        "300": "#CBD5E1",
+        "50": "#F5F3FF"
+      },
+      "alabaster": {
+        "0": "#FFFFFF",
+        "50": "#FAF9F6",
+        "100": "#F3F2EE",
+        "200": "#E2E0D8"
+      }
+    },
+    "space": {
+      "1": "4px",
+      "2": "8px",
+      "3": "12px",
+      "4": "16px",
+      "6": "24px",
+      "8": "32px"
+    },
+    "radius": {
+      "sm": "6px",
+      "md": "10px",
+      "lg": "14px"
+    },
+    "border_width": {
+      "hairline": "1px",
+      "accent": "3px"
+    },
+    "font": {
+      "sans": "'Pelak', 'Vazirmatn', 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif",
+      "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+      "icon": "'Material Symbols Outlined'",
+      "size": {
+        "display": "1.75rem",
+        "h1": "1.375rem",
+        "h2": "1.125rem",
+        "body": "0.9375rem",
+        "small": "0.8125rem",
+        "mono": "0.8125rem",
+        "icon": "1.125rem"
+      },
+      "line_height": {
+        "tight": "1.35",
+        "body": "1.65",
+        "small": "1.5",
+        "mono": "1.55"
+      }
+    },
+    "motion": {
+      "duration_fast": "150ms",
+      "easing_standard": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  },
+  "semantic": {
+    "night": {
+      "surface.canvas": "{primitive.color.slate.950}",
+      "surface.default": "{primitive.color.slate.900}",
+      "surface.elevated": "{primitive.color.slate.850}",
+      "border.hairline": "{primitive.color.slate.700}",
+      "text.primary": "{primitive.color.slate.50}",
+      "text.muted": "{primitive.color.slate.400}",
+      "text.on_primary": "{primitive.color.slate.50}",
+      "action.primary": "{primitive.color.indigo.400}",
+      "action.accent": "{primitive.color.teal.400}",
+      "action.danger": "{primitive.color.coral.400}",
+      "status.ready.fg": "{primitive.color.teal.400}",
+      "status.ready.bg": "{primitive.color.slate.850}",
+      "status.processing.fg": "{primitive.color.amber.400}",
+      "status.processing.bg": "{primitive.color.slate.850}",
+      "status.pending.fg": "{primitive.color.slate.300}",
+      "status.pending.bg": "{primitive.color.slate.900}",
+      "status.failed.fg": "{primitive.color.coral.400}",
+      "status.failed.bg": "{primitive.color.slate.900}"
+    },
+    "day": {
+      "surface.canvas": "{primitive.color.alabaster.50}",
+      "surface.default": "{primitive.color.alabaster.0}",
+      "surface.elevated": "{primitive.color.alabaster.100}",
+      "border.hairline": "{primitive.color.alabaster.200}",
+      "text.primary": "{primitive.color.slate.800}",
+      "text.muted": "{primitive.color.slate.500}",
+      "text.on_primary": "{primitive.color.alabaster.0}",
+      "action.primary": "{primitive.color.indigo.600}",
+      "action.accent": "{primitive.color.teal.600}",
+      "action.danger": "{primitive.color.coral.700}",
+      "status.ready.fg": "{primitive.color.teal.700}",
+      "status.ready.bg": "{primitive.color.teal.100}",
+      "status.processing.fg": "{primitive.color.amber.800}",
+      "status.processing.bg": "{primitive.color.amber.100}",
+      "status.pending.fg": "{primitive.color.slate.500}",
+      "status.pending.bg": "{primitive.color.alabaster.100}",
+      "status.failed.fg": "{primitive.color.coral.700}",
+      "status.failed.bg": "{primitive.color.coral.100}"
+    }
+  },
+  "component": {
+    "night": {
+      "button.primary.bg": "{primitive.color.indigo.500}",
+      "button.primary.fg": "{semantic.night.text.on_primary}",
+      "button.primary.hover_bg": "{primitive.color.indigo.600}",
+      "button.secondary.bg": "{semantic.night.surface.elevated}",
+      "button.secondary.fg": "{semantic.night.text.primary}",
+      "button.secondary.border": "{semantic.night.border.hairline}",
+      "button.danger.bg": "{semantic.night.action.danger}",
+      "button.danger.fg": "{primitive.color.slate.950}",
+      "badge.radius": "{primitive.radius.sm}",
+      "citation.bg": "{semantic.night.surface.elevated}",
+      "citation.border": "{semantic.night.action.accent}",
+      "chunk_card.bg": "{semantic.night.surface.default}",
+      "chunk_card.border": "{semantic.night.border.hairline}",
+      "empty_state.bg": "{semantic.night.surface.default}",
+      "empty_state.border": "{semantic.night.border.hairline}",
+      "loading_state.bg": "{semantic.night.surface.elevated}"
+    },
+    "day": {
+      "button.primary.bg": "{semantic.day.action.primary}",
+      "button.primary.fg": "{semantic.day.text.on_primary}",
+      "button.primary.hover_bg": "{primitive.color.indigo.700}",
+      "button.secondary.bg": "{semantic.day.surface.elevated}",
+      "button.secondary.fg": "{semantic.day.text.primary}",
+      "button.secondary.border": "{semantic.day.border.hairline}",
+      "button.danger.bg": "{semantic.day.action.danger}",
+      "button.danger.fg": "{semantic.day.text.on_primary}",
+      "badge.radius": "{primitive.radius.sm}",
+      "citation.bg": "{semantic.day.surface.elevated}",
+      "citation.border": "{semantic.day.action.accent}",
+      "chunk_card.bg": "{semantic.day.surface.default}",
+      "chunk_card.border": "{semantic.day.border.hairline}",
+      "empty_state.bg": "{semantic.day.surface.default}",
+      "empty_state.border": "{semantic.day.border.hairline}",
+      "loading_state.bg": "{semantic.day.surface.elevated}"
+    }
+  }
+}

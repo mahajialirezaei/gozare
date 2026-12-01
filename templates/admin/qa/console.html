@@ -7,11 +7,11 @@
 <h1>{% trans "Interactive Q&A Console" %}</h1>
 <p>{% trans "Submit a question and receive a grounded answer from indexed documents." %}</p>
 
-<form method="post">
+<form method="post" class="gz-chunk-card">
   {% csrf_token %}
   <div>
     <label for="id_question">{% trans "Question" %}:</label><br>
-    <textarea name="question" id="id_question" rows="3" cols="80" required>{{ form_question }}</textarea>
+    <textarea name="question" id="id_question" rows="3" cols="80" dir="auto" required>{{ form_question }}</textarea>
   </div>
   <div>
     <label for="id_language">{% trans "Language" %}:</label>
@@ -26,44 +26,42 @@
     <input type="number" name="top_k" id="id_top_k" value="{{ form_top_k|default:5 }}" min="1" max="20">
   </div>
   <div>
-    <input type="submit" value="{% trans "Ask" %}">
+    <button type="submit" class="gz-btn gz-btn--primary">{% trans "Ask" %}</button>
   </div>
 </form>
 
+<div aria-live="polite">
 {% if answer_result %}
 <div class="gz-console-panel">
   <h2>{% trans "Answer" %}</h2>
   <div class="gz-console-answer" dir="{% if answer_result.question.language == 'fa' %}rtl{% else %}ltr{% endif %}" lang="{{ answer_result.question.language }}">{{ answer_result.answer.text }}</div>
   {% if answer_result.answer.found_in_documents and answer_result.answer.citations %}
     <h3>{% trans "Citations" %}</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>{% trans "Document" %}</th>
-          <th>{% trans "Chunk" %} #</th>
-          <th>{% trans "Score" %}</th>
-          <th>{% trans "Excerpt" %}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for citation in answer_result.answer.citations %}
-        <tr>
-          <td>{{ citation.document_title }}</td>
-          <td class="gz-mono">{{ citation.chunk_index }}</td>
-          <td class="gz-mono">{{ citation.score }}</td>
-          <td>{{ citation.excerpt }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    {% for citation in answer_result.answer.citations %}
+    <div class="gz-citation">
+      <div class="gz-citation__meta">
+        <span class="gz-badge gz-badge--ready">[C{{ forloop.counter }}]</span>
+        <strong>{{ citation.document_title }}</strong>
+        <span class="gz-mono">#{{ citation.chunk_index }}</span>
+        <span class="gz-mono">score={{ citation.score }}</span>
+      </div>
+      <p dir="auto">{{ citation.excerpt }}</p>
+    </div>
+    {% endfor %}
+  {% elif not answer_result.answer.found_in_documents %}
+    <div class="gz-empty-state">
+      <span class="material-symbols-outlined" aria-hidden="true">search_off</span>
+      <p>{% trans "No supporting citations found in indexed documents." %}</p>
+    </div>
   {% endif %}
   <p><small>{% trans "Latency" %}: <span class="gz-mono">{{ answer_result.latency_ms }} ms</span></small></p>
 </div>
 {% endif %}
 
 {% if console_error %}
-<div class="gz-console-panel gz-console-error">
+<div class="gz-console-panel gz-console-error" role="alert">
   <p><strong>{% trans "Error" %}:</strong> {{ console_error }}</p>
 </div>
 {% endif %}
+</div>
 {% endblock %}
