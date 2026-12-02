@@ -84,14 +84,18 @@ class EmbeddingBackfillService:
                 break
 
             vectors = self.embedding_provider.embed_documents([c.content for c in batch])
+            vector_dim = DocumentChunk._meta.get_field("embedding_vector").dimensions
+            write_pg_vector = connection.vendor == "postgresql" and all(
+                len(vec) == vector_dim for vec in vectors
+            )
             with transaction.atomic():
                 for chunk, vec in zip(batch, vectors, strict=True):
                     chunk.embedding = vec
                     chunk.embedding_version = self.embedding_version
-                    if connection.vendor == "postgresql":
+                    if write_pg_vector:
                         chunk.embedding_vector = vec
                 update_fields = ["embedding", "embedding_version"]
-                if connection.vendor == "postgresql":
+                if write_pg_vector:
                     update_fields.append("embedding_vector")
                 DocumentChunk.objects.bulk_update(batch, update_fields)
 

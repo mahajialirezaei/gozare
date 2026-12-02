@@ -146,6 +146,7 @@ class DocumentIngestionService:
                     provider = emb_registry.get(provider_key)
                     embeddings_batch = provider.embed_documents([c.content for c in text_chunks])
 
+            vector_dim = DocumentChunk._meta.get_field("embedding_vector").dimensions
             with transaction.atomic():
                 document.chunks.all().delete()
                 chunk_objects = [
@@ -161,7 +162,9 @@ class DocumentIngestionService:
                         embedding=(embeddings_batch[idx] if embeddings_batch else None),
                         embedding_vector=(
                             embeddings_batch[idx]
-                            if embeddings_batch and connection.vendor == "postgresql"
+                            if embeddings_batch
+                            and connection.vendor == "postgresql"
+                            and len(embeddings_batch[idx]) == vector_dim
                             else None
                         ),
                         char_start=item.char_start,

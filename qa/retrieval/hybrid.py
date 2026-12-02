@@ -157,7 +157,13 @@ class HybridRetriever(BaseRetriever):
         emb_version = str(cfg.get("embedding_version", "v1"))
 
         sparse_start = time.perf_counter_ns()
-        search_query = SearchQuery(normalized_query, config="simple", search_type="plain")
+        tokens = list(dict.fromkeys(tokenize(query)))
+        if tokens:
+            search_query = SearchQuery(tokens[0], config="simple", search_type="plain")
+            for tok in tokens[1:]:
+                search_query = search_query | SearchQuery(tok, config="simple", search_type="plain")
+        else:
+            search_query = SearchQuery(normalized_query, config="simple", search_type="plain")
         sparse_qs = (
             qs.filter(search_vector=search_query)
             .annotate(rank=SearchRank("search_vector", search_query))
@@ -168,17 +174,34 @@ class HybridRetriever(BaseRetriever):
 
         dense_start = time.perf_counter_ns()
         dense_rows: list[DocumentChunk] = []
+        fallback_dense_pairs: list[tuple[DocumentChunk, float]] = []
+        used_pgvector = False
         if embedding_provider is not None:
             q_emb = embedding_provider.embed_query(query)
-            with transaction.atomic():
-                with connection.cursor() as cursor:
-                    cursor.execute(f"SET LOCAL hnsw.ef_search = {int(ef_search)};")
-                dense_qs = (
-                    qs.filter(embedding_vector__isnull=False, embedding_version=emb_version)
-                    .annotate(distance=CosineDistance("embedding_vector", q_emb))
-                    .order_by("distance")[:dense_top_k]
-                )
-                dense_rows = list(dense_qs)
+            vector_dim = DocumentChunk._meta.get_field("embedding_vector").dimensions
+            if q_emb and len(q_emb) == vector_dim:
+                with transaction.atomic():
+                    with connection.cursor() as cursor:
+                        cursor.execute(f"SET LOCAL hnsw.ef_search = {int(ef_search)};")
+                    dense_qs = (
+                        qs.filter(embedding_vector__isnull=False, embedding_version=emb_version)
+                        .annotate(distance=CosineDistance("embedding_vector", q_emb))
+                        .order_by("distance")[:dense_top_k]
+                    )
+                    dense_rows = list(dense_qs)
+                    used_pgvector = bool(dense_rows)
+            if not dense_rows:
+                fallback_chunks = list(qs.order_by("document_id", "chunk_index")[:dense_top_k])
+                if fallback_chunks:
+                    doc_embs = embedding_provider.embed_documents(
+                        [c.content for c in fallback_chunks]
+                    )
+                    sims = _cosine_vectors(q_emb, doc_embs)
+                    fallback_dense_pairs = sorted(
+                        zip(fallback_chunks, sims, strict=True),
+                        key=lambda pair: pair[1],
+                        reverse=True,
+                    )
         dense_ms = (time.perf_counter_ns() - dense_start) / 1_000_000
 
         fusion_start = time.perf_counter_ns()
@@ -189,7 +212,8 @@ class HybridRetriever(BaseRetriever):
             cid = str(row.id)
             chunk_map[cid] = row
             sparse_ids.append(cid)
-            sparse_score_map[cid] = max(0.0, float(getattr(row, "rank", 0.0) or 0.0))
+            raw_rank = getattr(row, "rank", None)
+            sparse_score_map[cid] = max(0.0, float(raw_rank) if raw_rank is not None else 0.0)
 
         dense_ids: list[str] = []
         dense_score_map: dict[str, float] = {}
@@ -197,8 +221,14 @@ class HybridRetriever(BaseRetriever):
             cid = str(row.id)
             chunk_map[cid] = row
             dense_ids.append(cid)
-            dist = float(getattr(row, "distance", 1.0) or 1.0)
+            raw_dist = getattr(row, "distance", None)
+            dist = float(raw_dist) if raw_dist is not None else 1.0
             dense_score_map[cid] = max(0.0, 1.0 - dist)
+        for row, sim in fallback_dense_pairs:
+            cid = str(row.id)
+            chunk_map[cid] = row
+            dense_ids.append(cid)
+            dense_score_map[cid] = max(0.0, float(sim))
 
         w_sparse = float(cfg.get("bm25_weight", 0.55)) + float(cfg.get("tfidf_weight", 0.35))
         w_dense = float(cfg.get("embedding_weight", 0.10)) if dense_ids else 0.0
@@ -226,7 +256,7 @@ class HybridRetriever(BaseRetriever):
         ]
         candidates.sort(key=lambda item: item.score, reverse=True)
         fusion_ms = (time.perf_counter_ns() - fusion_start) / 1_000_000
-        index_hit = "pgvector_hnsw+tsvector" if dense_ids else "pg_tsvector_gin"
+        index_hit = "pgvector_hnsw+tsvector" if used_pgvector else "pg_tsvector_gin"
         return candidates, sparse_ms, dense_ms, fusion_ms, index_hit
 
     def _retrieve_in_process(
