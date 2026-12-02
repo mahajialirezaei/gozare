@@ -132,7 +132,9 @@ jobs:
         run: pytest --cov --cov-report=xml --cov-report=term-missing
 
       - name: Run Retrieval Evaluation Harness
-        run: python manage.py eval_retrieval --dataset tests/fixtures/golden_queries.json --seed-if-empty --fail-under-recall 0.80 --fail-under-mrr 0.60
+        run: |
+          python manage.py migrate --noinput
+          python manage.py eval_retrieval --dataset tests/fixtures/golden_queries.json --seed-if-empty --fail-under-recall 0.80 --fail-under-mrr 0.60
 
   docker-smoke:
     name: Docker Compose Build & Health Smoke Test
