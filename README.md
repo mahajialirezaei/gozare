@@ -177,7 +177,11 @@ Reproducible bilingual fixtures live in [`sample_data/`](sample_data/README.md) 
    python manage.py check
    python manage.py makemigrations --check --dry-run
    python manage.py spectacular --validate --file /tmp/openapi.yaml
+   python scripts/build_design_system.py --check
+   python scripts/lint_tokens.py
+   python scripts/lint_svgs.py
    pytest --cov
+   python manage.py eval_retrieval --dataset tests/fixtures/golden_queries.json --seed-if-empty --fail-under-recall 0.80
    ```
 
 ---
@@ -289,6 +293,9 @@ All behavioral tuning and visual tokens are externalized outside Python code:
 ## Documentation Index
 
 - [`DESIGN.md`](DESIGN.md) — Visual design tokens, spacing/radius scale, typography, and viewport rules
+- [`tokens/design-tokens.json`](tokens/design-tokens.json) — Three-tier (Primitive → Semantic → Component) design token source of truth
+- [`docs/design-system/index.html`](docs/design-system/index.html) — Inspectable component & token reference page
 - [`docs/BRANDING.md`](docs/BRANDING.md) — Product positioning, logo/diagram usage, and copy standards
+- [`docs/audits/006-scalable-rag-and-design-system-audit.md`](docs/audits/006-scalable-rag-and-design-system-audit.md) — Forensic audit report
 - [`sample_data/README.md`](sample_data/README.md) — Sample `.docx` fixtures and test queries
-- [`specs/001-gozare-doc-qa/`](specs/001-gozare-doc-qa/) — Full specification, data model, OpenAPI contract, and task breakdown
+- [`specs/006-scalable-rag-and-design-system/`](specs/006-scalable-rag-and-design-system/) — v2 RFC spec, architecture plan, data model, contracts, and task breakdown

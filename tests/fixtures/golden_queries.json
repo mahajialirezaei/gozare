@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "queries": [
+    {
+      "id": "en-01",
+      "language": "en",
+      "query": "What database does Gozare use in Docker Compose?",
+      "relevant_document_titles": ["Gozare Architecture & Operations Guide"],
+      "expected_keywords": ["PostgreSQL"]
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "query": "How does HybridRetriever rank document chunks?",
+      "relevant_document_titles": ["Gozare Architecture & Operations Guide"],
+      "expected_keywords": ["BM25", "TF-IDF"]
+    },
+    {
+      "id": "en-03",
+      "language": "en",
+      "query": "How are services registered in Gozare?",
+      "relevant_document_titles": ["Gozare Architecture & Operations Guide"],
+      "expected_keywords": ["ServiceRegistry", "GOZARE_SERVICES"]
+    },
+    {
+      "id": "fa-01",
+      "language": "fa",
+      "query": "سامانه گزاره از چه پایگاه داده‌ای استفاده می‌کند؟",
+      "relevant_document_titles": ["مستند راهنمای سامانه گزاره"],
+      "expected_keywords": ["PostgreSQL", "پایگاه"]
+    },
+    {
+      "id": "fa-02",
+      "language": "fa",
+      "query": "روش بازیابی در سامانه گزاره چیست؟",
+      "relevant_document_titles": ["مستند راهنمای سامانه گزاره"],
+      "expected_keywords": ["BM25", "بازیابی"]
+    }
+  ]
+}
